@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="images/icon.png" />
-  <link rel="stylesheet" href="/assets/reading.css?v=4"><link rel="stylesheet" href="/assets/site.css?v=1"><script defer src="/assets/reading.js?v=3"></script>
+  <link rel="stylesheet" href="/assets/reading.css?v=4"><link rel="stylesheet" href="/assets/site.css?v=2"><script defer src="/assets/reading.js?v=3"></script>
 </head>
 <body class="reading-site"><a class="skip-link" href="#main-content">Skip to content</a><nav class="reading-nav" aria-label="Main navigation"><a class="brand" href="/index.html">Priyam Ghosh</a><div class="reading-links"><a href="/index.html">About</a><a href="/projects.html">Projects</a><a href="/experience.html" aria-current="page">Experience</a><a href="/research.html">Research</a><a href="/blog.html">Blogs</a><a href="/contact.html">Contact</a><a href="/resume/">Resume</a></div><button type="button" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="theme-icon theme-icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon theme-icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg></button></nav><main id="main-content" class="site-main"><h1 class="page-title">Experience</h1>
   <div class="page-desc">
@@ -22,9 +22,29 @@
   <h2 class="section-title">Skills</h2>
 
   <div class="row">
-    <span class="row-label">BACKEND</span>
+    <span class="row-label">LANGUAGES</span>
     <span class="row-dots"></span>
-    <span class="row-value">FastAPI, Express, Next.js, Spring Boot</span>
+    <span class="row-value">Rust, C, Python, Go, TypeScript, Fortran</span>
+  </div>
+  <div class="row">
+    <span class="row-label">INFERENCE</span>
+    <span class="row-dots"></span>
+    <span class="row-value">vLLM, ONNX Runtime, TensorRT-LLM, llama.cpp</span>
+  </div>
+  <div class="row">
+    <span class="row-label">GPU</span>
+    <span class="row-dots"></span>
+    <span class="row-value">CUDA, Triton, Nsight</span>
+  </div>
+  <div class="row">
+    <span class="row-label">ML / AI</span>
+    <span class="row-dots"></span>
+    <span class="row-value">PyTorch, JAX, TensorFlow, Hugging Face, Ray</span>
+  </div>
+  <div class="row">
+    <span class="row-label">FLIGHT SOFTWARE</span>
+    <span class="row-dots"></span>
+    <span class="row-value">NASA cFS, MISRA C:2012</span>
   </div>
   <div class="row">
     <span class="row-label">DATABASES</span>
@@ -32,24 +52,14 @@
     <span class="row-value">PostgreSQL, Redis, MongoDB, Neo4j</span>
   </div>
   <div class="row">
-    <span class="row-label">ML / AI</span>
+    <span class="row-label">BACKEND</span>
     <span class="row-dots"></span>
-    <span class="row-value">Ray, Triton, Tensorflow, MXNet, Fortran</span>
-  </div>
-  <div class="row">
-    <span class="row-label">SYSTEM DESIGN</span>
-    <span class="row-dots"></span>
-    <span class="row-value">HLD / LLD, infra-aware APIs</span>
-  </div>
-  <div class="row">
-    <span class="row-label">LANGUAGES</span>
-    <span class="row-dots"></span>
-    <span class="row-value">Python, Go, Rust, TypeScript, Java</span>
+    <span class="row-value">FastAPI, Express, Next.js, Spring Boot</span>
   </div>
   <div class="row">
     <span class="row-label">TOOLS</span>
     <span class="row-dots"></span>
-    <span class="row-value">AWS, Docker, Git, Linux, LaTeX, Terraform</span>
+    <span class="row-value">Linux, Docker, AWS, Terraform, Git, perf, LaTeX</span>
   </div>
 
   <hr />
@@ -57,6 +67,25 @@
 
   <h2 class="section-title">Timeline</h2>
 
+
+  <div class="timeline">
+  <div class="exp-block is-current">
+    <div class="exp-header">
+      <div>
+        <h3 class="exp-role">Research Fellow</h3>
+        <div class="exp-org">Max Planck Institute for Intelligent Systems · ETH Zürich</div>
+        <div class="exp-period">Sep 2026 – Present</div>
+      </div>
+      <img src="images/mpg.svg" alt="Max Planck Society" class="exp-logo" />
+    </div>
+    <div class="exp-details">
+      <div class="list-item">Research fellowship in Computational Applied Mathematics with Prof. Daniel A. Braun, studying areas of mathematics that need physics-informed machine learning and theoretical analysis, with applications in neuroscience and quantum physics.</div>
+      <div class="list-item">Working with free-energy formulations of bounded-rational decision-making. An agent trades expected utility against information-processing cost, measured as KL divergence from a prior policy. The optimal policy is a Boltzmann distribution whose inverse temperature sets the computational budget.</div>
+      <div class="list-item">Analysing the non-equilibrium case, in which the environment changes while the agent is still computing its policy, and the utility lost because the policy is tuned to an earlier environment.</div>
+      <div class="list-item">Applying these variational principles to models of sensorimotor learning and neural decision-making, and comparing them against human behavioural data.</div>
+      <div class="list-item">Building physics-informed models (energy functions, conservation laws, Hamiltonian structure) and analysing their approximation and stability properties, with applications to the dynamics of quantum systems.</div>
+    </div>
+  </div>
 
   <div class="exp-block">
     <div class="exp-header">
@@ -108,19 +137,23 @@
   </div>
 
   <div class="exp-block">
-    <h3 class="exp-role">Reinforce (AI/ML Club) — President</h3>
-    <div class="exp-org">Scaler School of Technology</div>
-    <div class="exp-period">2025 — Present</div>
-    <div class="exp-details">
-      <div class="list-item">Mentoring and leading AI/ML workshops for undergraduates</div>
-      <div class="list-item">Organizing hands-on sessions on deep learning and classical mathematics</div>
+    <div class="exp-header">
+      <div>
+        <h3 class="exp-role">Student Researcher</h3>
+        <div class="exp-org">University of Geneva — Energy</div>
+        <div class="exp-period">Dec 2022 – Mar 2023 · 4 mos</div>
+      </div>
+      <img src="images/unige.svg" alt="University of Geneva" class="exp-logo" />
     </div>
-
-
+    <div class="exp-details">
+      <div class="list-item">Researched renewable marine energy, assessing wave and tidal conversion concepts for offshore deployment and the material constraints of long-term operation in seawater.</div>
+      <div class="list-item">Studied the material science of microplastic structures: how polymer morphology, fragmentation, and surface weathering shape particle behaviour in marine environments.</div>
+      <div class="list-item">Developed simulation methodologies for particle transport and degradation, combining fluid-flow models with material-property parameters to predict how microplastics disperse and accumulate.</div>
+      <div class="list-item">Built data-processing and validation pipelines in Python and MATLAB that compared simulated particle distributions with experimental measurements, tightening model assumptions over successive iterations.</div>
+      <div class="list-item">Linked marine energy infrastructure with microplastic research, which led to the optical and acoustic detection approach behind M2D2.</div>
+    </div>
   </div>
-
-
-
+  </div>
 
   <hr />
 
@@ -131,6 +164,24 @@
       <h3 class="exp-role">Bachelor’s in Computer Science</h3>
       <div class="exp-org">Birla Institute of Technology and Science, Pilani</div>
       <div class="exp-period">2024–2028</div>
+    </div>
+  </section>
+
+  <hr />
+
+  <section aria-labelledby="leadership-heading">
+    <h2 id="leadership-heading" class="section-title">Leadership</h2>
+    <div class="exp-block">
+      <h3 class="exp-role">Reinforce (AI/ML Club) — President</h3>
+      <div class="exp-org">Scaler School of Technology</div>
+      <div class="exp-period">2025 – Present</div>
+      <div class="exp-details">
+        <div class="list-item">Led Reinforce as President for two consecutive years, owning the club's roadmap, core team, sponsorships, and partnerships.</div>
+        <div class="list-item">Conducted 15+ events, including flagship national-level hackathons and technical events across Bengaluru and India.</div>
+        <div class="list-item">Flagship hackathons drew 1,000+ participants from 50+ colleges, with sponsors and judges from industry and research labs.</div>
+        <div class="list-item">Grew the community to 500+ members and led a core team of 20+ organisers across technical, design, and outreach.</div>
+        <div class="list-item">Ran 25+ hands-on workshops and mentoring sessions on deep learning, ML systems, and classical mathematics.</div>
+      </div>
     </div>
   </section>
 
