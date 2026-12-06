@@ -24,6 +24,11 @@
     <div class="project-desc">
       A vector memory engine written in Rust that works with Redis clients through the RESP protocol. Uses HNSW for similarity search, SIMD distance calculations, and a write-ahead log for recovery.
     </div>
+    <figure class="project-figure">
+      <img class="fig-dark" src="/assets/figures/engram/recall-qps-dark.png" alt="Recall@10 against queries per second for engram as EF varies" width="1200" height="630" loading="lazy" decoding="async">
+      <img class="fig-light" src="/assets/figures/engram/recall-qps-light.png" alt="Recall@10 against queries per second for engram as EF varies" width="1200" height="630" loading="lazy" decoding="async">
+      <figcaption>Recall@10 vs queries per second on 100k GloVe-100 vectors (cosine), 1k held-out queries, exact ground truth. At EF 80: recall 0.96, p50 0.20 ms, p99 0.27 ms, measured end to end from a Python client over loopback on Apple M4, Darwin 27.2.0. Recall is identical across repeat runs; QPS varied by up to about 30% between runs.</figcaption>
+    </figure>
     <div class="project-meta">STACK <span>Rust, libc, ARM NEON, x86 AVX2/FMA</span></div>
     <div class="project-meta">ARCH <span>HNSW index, event loop, search workers, write-ahead log and snapshots</span></div>
     <div class="project-meta">STATUS <span>Open source</span></div>
