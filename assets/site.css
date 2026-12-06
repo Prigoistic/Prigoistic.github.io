@@ -56,3 +56,7 @@ h1{font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-1.2px;margin:
 .timeline .exp-block:not(:last-child):after{content:'';position:absolute;left:-23px;top:35px;bottom:-35px;width:1px;background:var(--rule)}
 .timeline .is-current:before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
 @media(max-width:560px){.timeline{padding-left:22px}.timeline .exp-block:before{left:-22px;top:28px}.timeline .exp-block:not(:last-child):after{left:-18px;top:33px;bottom:-33px}}
+.project-figure{margin:14px 0 12px;max-width:860px}
+.project-figure img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+.project-figure figcaption{font-size:12px;line-height:1.6;color:var(--muted);margin-top:6px}
+[data-theme=dark] .project-figure .fig-light,[data-theme=light] .project-figure .fig-dark{display:none}

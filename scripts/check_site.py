@@ -128,7 +128,35 @@ def check_research():
         check(not art.find(has_class('publication-keywords')), f'research: {title}: keyword line is replaced by the finding; remove it')
 
 
-CHECKS = [check_accent, check_research]
+FIGURES = {'cheeger': None}
+
+
+def check_projects():
+    root = page('projects.html')
+    projects = {' '.join(p.find(has_class('project-name'))[0].all_text().split()): p for p in root.find(has_class('project'))}
+    for prefix, script in FIGURES.items():
+        match = [p for name, p in projects.items() if name.lower().startswith(prefix)]
+        check(match, f'projects: no project named {prefix}')
+        if not match:
+            continue
+        fig = match[0].find(has_class('project-figure'))
+        check(fig, f'projects: {prefix} needs <figure class="project-figure">')
+        if not fig:
+            continue
+        imgs = fig[0].find(lambda n: n.tag == 'img')
+        check(imgs, f'projects: {prefix} figure has no image')
+        for img in imgs:
+            src = img.attrs.get('src', '')
+            check((ROOT / src.lstrip('/')).exists(), f'projects: {prefix} image missing on disk: {src}')
+            check(img.attrs.get('width') and img.attrs.get('height'), f'projects: {prefix} image needs width and height')
+        if script:
+            check({'fig-dark', 'fig-light'} == {c for i in imgs for c in i.classes()}, f'projects: {prefix} generated figure needs a fig-dark and a fig-light image')
+            check((ROOT / script).exists(), f'projects: {prefix} figure script missing: {script}')
+        caption = fig[0].find(lambda n: n.tag == 'figcaption')
+        check(caption and len(caption[0].all_text().split()) >= 5, f'projects: {prefix} needs a caption saying what was measured')
+
+
+CHECKS = [check_accent, check_research, check_projects]
 
 if __name__ == '__main__':
     for fn in CHECKS:
