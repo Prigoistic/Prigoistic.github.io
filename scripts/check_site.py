@@ -109,7 +109,26 @@ def check_accent():
             check(colour not in css.lower(), f'accent: {name} hard-codes {colour}; use var(--accent)')
 
 
-CHECKS = [check_accent]
+def check_research():
+    root = page('research.html')
+    heading = root.find(lambda n: n.attrs.get('id') == 'publications-heading')
+    check(heading and heading[0].all_text().strip() == heading[0].all_text().strip().lower(), 'research: publications heading must be lowercase')
+    articles = root.find(has_class('publication'))
+    check(len(articles) == 9, f'research: expected 9 publications, found {len(articles)}')
+    for art in articles:
+        title = ' '.join(art.find(lambda n: n.tag == 'h3')[0].all_text().split())
+        check(re.fullmatch(r'\d{4}', art.attrs.get('data-year', '')), f'research: {title}: data-year must be a 4-digit year')
+        bib = art.attrs.get('data-bibtex', '')
+        check(bib.startswith('@') and title in ' '.join(bib.split()), f'research: {title}: data-bibtex must be an entry containing the title')
+        finding = art.find(has_class('publication-finding'))
+        check(finding and len(finding[0].all_text().split()) >= 8, f'research: {title}: needs a one-line finding (8+ words)')
+        check(art.find(has_class('publication-paper')), f'research: {title}: needs a PDF/paper link (.publication-paper)')
+        check(art.find(has_class('bibtex-copy')), f'research: {title}: needs a BibTeX copy button (.bibtex-copy)')
+        check(len(art.find(lambda n: 'data-paper-preview' in n.attrs)) >= 1, f'research: {title}: needs a First page preview link')
+        check(not art.find(has_class('publication-keywords')), f'research: {title}: keyword line is replaced by the finding; remove it')
+
+
+CHECKS = [check_accent, check_research]
 
 if __name__ == '__main__':
     for fn in CHECKS:

@@ -11,3 +11,12 @@
 .research-interests ul{list-style:none;padding:0;margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .research-interests li{margin:8px 0}
 @media(max-width:560px){.research-library{padding:36px 20px 60px}.publication h3{font-size:18px}}
+.research-library .publication{grid-template-columns:48px minmax(0,1fr) 92px;gap:20px;align-items:start}
+.publication-year{font:12px/1.9 'Geist Mono',monospace;color:var(--muted)}
+.publication .publication-oral{color:var(--ink)}
+.publication p.publication-finding{font-size:14.5px;line-height:1.6;color:var(--ink);margin:10px 0}
+.publication-links{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;font-size:12.5px;margin-top:8px}
+.research-library .bibtex-copy{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.research-library .bibtex-copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.research-library .publication .paper-preview{width:92px}
+@media(max-width:560px){.research-library .publication{grid-template-columns:1fr;gap:6px}.research-library .publication .paper-preview{justify-self:start;width:120px;margin-top:8px}}
