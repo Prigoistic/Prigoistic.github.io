@@ -129,7 +129,7 @@ def check_research():
 
 
 FIGURES = {'cheeger': None, 'engram': 'scripts/figures/engram.py', 'poolgrad': 'scripts/figures/poolgrad.py',
-           'ananta-oss': 'scripts/figures/ananta.py'}
+           'ananta-oss': 'scripts/figures/ananta.py', 'm2d2': None}
 
 
 def check_projects():
