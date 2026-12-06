@@ -27,7 +27,7 @@
     <figure class="project-figure">
       <img class="fig-dark" src="/assets/figures/engram/recall-qps-dark.png" alt="Recall@10 against queries per second for engram as EF varies" width="1200" height="630" loading="lazy" decoding="async">
       <img class="fig-light" src="/assets/figures/engram/recall-qps-light.png" alt="Recall@10 against queries per second for engram as EF varies" width="1200" height="630" loading="lazy" decoding="async">
-      <figcaption>Recall@10 vs queries per second on 100k GloVe-100 vectors (cosine), 1k held-out queries, exact ground truth. At EF 80: recall 0.96, p50 0.20 ms, p99 0.27 ms, measured end to end from a Python client over loopback on Apple M4, Darwin 27.2.0. Recall is identical across repeat runs; QPS varied by up to about 30% between runs.</figcaption>
+      <figcaption>Recall@10 vs queries per second on 100k GloVe-100 vectors (cosine), 1k held-out queries, exact ground truth. At EF 80: recall 0.96, measured end to end from a Python client over loopback on Apple M4, Darwin 27.2.0. p50 0.18–0.20 ms across three runs; p99 0.24–0.27 ms in two runs and 1.6 ms in one. Recall was identical across runs; QPS at EF 80 ranged 3,920–5,528.</figcaption>
     </figure>
     <div class="project-meta">STACK <span>Rust, libc, ARM NEON, x86 AVX2/FMA</span></div>
     <div class="project-meta">ARCH <span>HNSW index, event loop, search workers, write-ahead log and snapshots</span></div>
@@ -45,8 +45,8 @@
       A PyTorch library that treats image features as a graph and learns to segment them using spectral methods. Includes custom graph operators and a differentiable eigensolver, with evaluation as a U-Net segmentation head on Cityscapes.
     </div>
     <figure class="project-figure">
-      <img src="/assets/figures/cheeger/cheeger_snapshot.png" alt="Cheeger segmentation snapshot on a Cityscapes image" width="1950" height="910" loading="lazy" decoding="async">
-      <figcaption>Segmentation from the learned spectral embedding, from the Cheeger write-up.</figcaption>
+      <img src="/assets/figures/cheeger/cheeger_snapshot.png" alt="cheeger conv and spectral heads overfitting one synthetic toy scene, with learned response, Laplacian spectrum and spectral embedding" width="1950" height="910" loading="lazy" decoding="async">
+      <figcaption>Both heads overfitting one synthetic 12×12 scene (144-node graph, k = 8): conv head mIoU 1.00, spectral head 0.51. From the cheeger write-up; no Cityscapes result yet.</figcaption>
     </figure>
     <div class="project-meta">STACK <span>Python, PyTorch, NumPy and SciPy for validation</span></div>
     <div class="project-meta">ARCH <span>Graph Laplacians, differentiable eigensolver, learned spectral response</span></div>
@@ -66,7 +66,7 @@
     <figure class="project-figure">
       <img class="fig-dark" src="/assets/figures/poolgrad/kernels-dark.png" alt="Median time against matrix size for four matrix multiply kernels, on log axes" width="1200" height="630" loading="lazy" decoding="async">
       <img class="fig-light" src="/assets/figures/poolgrad/kernels-light.png" alt="Median time against matrix size for four matrix multiply kernels, on log axes" width="1200" height="630" loading="lazy" decoding="async">
-      <figcaption>Median time to multiply seeded random square f32 matrices, n = 32 to 512, for four kernels at poolgrad 66f0433; 9 trials after 2 warmups, on Apple M4, Darwin 27.2.0. Packed + SIMD uses NEON on arm64.</figcaption>
+      <figcaption>Median time to multiply seeded random square f32 matrices, n = 32 to 512, for four kernels at poolgrad 66f0433; 9 trials after 2 warmups, on Apple M4, Darwin 27.2.0. Packed + SIMD uses NEON on arm64. In a clean rerun under load, packed + SIMD at n = 512 matched within 1%; naive and tiled were up to 35% slower.</figcaption>
     </figure>
     <div class="project-meta">STACK <span>Rust, Rayon, ARM NEON, x86 AVX2/FMA</span></div>
     <div class="project-meta">ARCH <span>Reverse-mode autograd, kernel scheduler, gradient memory pool</span></div>
@@ -86,7 +86,7 @@
     <figure class="project-figure">
       <img class="fig-dark" src="/assets/figures/ananta-oss/math-tokens-dark.png" alt="Scatter of HMTT tokens against GPT-2 BPE tokens per problem, math content only, with a dashed y = x line" width="1200" height="630" loading="lazy" decoding="async">
       <img class="fig-light" src="/assets/figures/ananta-oss/math-tokens-light.png" alt="Scatter of HMTT tokens against GPT-2 BPE tokens per problem, math content only, with a dashed y = x line" width="1200" height="630" loading="lazy" decoding="async">
-      <figcaption>Tokens per problem, HMTT MathTokenizer vs GPT-2 byte-level BPE, one point per problem, counted over the math regions as located by the ananta-oss TextPartitioner: 181 of the first 200 MATH algebra problems (EleutherAI/hendrycks_math, config algebra, split test). Median per-problem ratio HMTT/GPT-2 is 0.83 (HMTT fewer tokens on 125 problems, more on 23, equal on 33). Points far above the line (4 problems) are prose the partitioner labelled as math after an escaped dollar sign; HMTT splits that prose into characters. Across the 203 commands in ASCII math regions, GPT-2 splits each LaTeX command into a mean of 2.5 tokens, while HMTT keeps each as one. ananta-oss commit 4ec72a6, Apple M4, Darwin 27.2.0; tokenization is deterministic.</figcaption>
+      <figcaption>Tokens per problem, HMTT MathTokenizer vs GPT-2 byte-level BPE, one point per problem, counted over the math regions as located by the ananta-oss TextPartitioner: 181 of the first 200 MATH algebra problems (EleutherAI/hendrycks_math, config algebra, split test). Median per-problem ratio HMTT/GPT-2 is 0.83 (HMTT fewer tokens on 125 problems, more on 23, equal on 33). Points far above the line are prose the partitioner labelled as math after an escaped dollar sign (4 problems) or Asymptote drawing code (1 problem); HMTT splits these into characters or short pieces. Across the 203 commands in ASCII math regions, GPT-2 splits each LaTeX command into a mean of 2.5 tokens, while HMTT keeps each as one. ananta-oss commit 4ec72a6, Apple M4, Darwin 27.2.0; tokenization is deterministic.</figcaption>
     </figure>
     <div class="project-meta">STACK <span>Python, PyTorch, Hugging Face tokenizers, TRL, LoRA</span></div>
     <div class="project-meta">ARCH <span>Region partitioning, constrained BPE, LoRA fine-tuning, per-difficulty evaluation</span></div>
@@ -119,7 +119,7 @@
     </div>
     <figure class="project-figure">
       <img src="/assets/figures/m2d2/first-page.png" alt="First page of the M2D2 paper" width="1400" height="991" loading="lazy" decoding="async">
-      <figcaption>First page of the M2D2 paper, Shivam and Ghosh, 2022.</figcaption>
+      <figcaption>Top of the first page of the M2D2 paper, Shivam and Ghosh, 2022.</figcaption>
     </figure>
     <div class="project-meta">STACK <span>Python, MATLAB, optical sensors, signal processing</span></div>
     <div class="project-meta">DOMAIN <span>Microplastic detection and acoustic separation</span></div>

@@ -757,5 +757,10 @@
       22,
       23
     ]
-  ]
+  ],
+  "asy_outlier": {
+    "gpt2": 63,
+    "hmtt": 84,
+    "note": "Asymptote [asy] drawing code split into odd regions by the partitioner"
+  }
 }
