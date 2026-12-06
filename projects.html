@@ -83,6 +83,11 @@
     <div class="project-desc">
       The open-source codebase behind the Ananta papers. HMTT, a hybrid math-text tokenizer, splits text into natural-language, LaTeX, and code regions before BPE training, so operators, commands, and subscripted variables stay whole. A Tokenization Fidelity Score measures how much a tokenizer fragments them. The repository also contains a LoRA pipeline that fine-tunes DeepSeek-Math-7B on the DeepMind Mathematics Dataset, with accuracy reported per difficulty level.
     </div>
+    <figure class="project-figure">
+      <img class="fig-dark" src="/assets/figures/ananta-oss/math-tokens-dark.png" alt="Scatter of HMTT tokens against GPT-2 BPE tokens per problem, math content only, with a dashed y = x line" width="1200" height="630" loading="lazy" decoding="async">
+      <img class="fig-light" src="/assets/figures/ananta-oss/math-tokens-light.png" alt="Scatter of HMTT tokens against GPT-2 BPE tokens per problem, math content only, with a dashed y = x line" width="1200" height="630" loading="lazy" decoding="async">
+      <figcaption>Tokens per problem, HMTT MathTokenizer vs GPT-2 byte-level BPE, one point per problem, counted over the math regions as located by the ananta-oss TextPartitioner: 181 of the first 200 MATH algebra problems (EleutherAI/hendrycks_math, config algebra, split test). Median per-problem ratio HMTT/GPT-2 is 0.83 (HMTT fewer tokens on 125 problems, more on 23, equal on 33). Points far above the line (4 problems) are prose the partitioner labelled as math after an escaped dollar sign; HMTT splits that prose into characters. Across the 203 commands in ASCII math regions, GPT-2 splits each LaTeX command into a mean of 2.5 tokens, while HMTT keeps each as one. ananta-oss commit 4ec72a6, Apple M4, Darwin 27.2.0; tokenization is deterministic.</figcaption>
+    </figure>
     <div class="project-meta">STACK <span>Python, PyTorch, Hugging Face tokenizers, TRL, LoRA</span></div>
     <div class="project-meta">ARCH <span>Region partitioning, constrained BPE, LoRA fine-tuning, per-difficulty evaluation</span></div>
     <div class="project-meta">STATUS <span>Open source</span></div>
