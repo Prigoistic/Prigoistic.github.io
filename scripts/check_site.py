@@ -128,7 +128,7 @@ def check_research():
         check(not art.find(has_class('publication-keywords')), f'research: {title}: keyword line is replaced by the finding; remove it')
 
 
-FIGURES = {'cheeger': None, 'engram': 'scripts/figures/engram.py'}
+FIGURES = {'cheeger': None, 'engram': 'scripts/figures/engram.py', 'poolgrad': 'scripts/figures/poolgrad.py'}
 
 
 def check_projects():

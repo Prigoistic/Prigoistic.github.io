@@ -1,0 +1,88 @@
+commit 66f043305602acdf9e6fa5f15a683d70ac0376dc
+machine Apple M4, Darwin 27.2.0
+env {'POOLGRAD_BENCH_WARMUP': '2', 'POOLGRAD_BENCH_TRIALS': '9', 'POOLGRAD_MP_MAX_SIZE': '512'}
+
+=== Baseline (pool OFF) ===
+Mode | Allocations | Reuses | ReuseRate | LivePeak | CachedPeak | ResidentPeak
+Baseline (pool OFF) | 0 | 0 | 0.00% | 0 | 0 | 0
+=== Pooled (pool ON) ===
+Mode | Allocations | Reuses | ReuseRate | LivePeak | CachedPeak | ResidentPeak
+Pooled (pool ON) | 6 | 27 | 81.82% | 72 | 28 | 72
+
+Correctness validation (seed=0xc0ffee; tol: 1e-4 (Tiled/TiledPacked), 1e-3 (TiledMP))
+Size | Kernel  | MaxAbsErr
+-----|---------|----------
+   1 | Tiled   |   0.00e0
+   1 | TiledPk |   0.00e0
+   1 | TiledMP |   0.00e0
+   2 | Tiled   |   0.00e0
+   2 | TiledPk |   0.00e0
+   2 | TiledMP |   0.00e0
+   3 | Tiled   |   0.00e0
+   3 | TiledPk |   0.00e0
+   3 | TiledMP |   0.00e0
+   4 | Tiled   |   0.00e0
+   4 | TiledPk |   0.00e0
+   4 | TiledMP |   0.00e0
+   5 | Tiled   |   0.00e0
+   5 | TiledPk |   0.00e0
+   5 | TiledMP |   0.00e0
+   8 | Tiled   |   0.00e0
+   8 | TiledPk |   0.00e0
+   8 | TiledMP |   0.00e0
+  16 | Tiled   |   0.00e0
+  16 | TiledPk |   0.00e0
+  16 | TiledMP |  5.72e-6
+  31 | Tiled   |   0.00e0
+  31 | TiledPk |   0.00e0
+  31 | TiledMP |  5.72e-6
+  32 | Tiled   |   0.00e0
+  32 | TiledPk |   0.00e0
+  32 | TiledMP |  9.54e-6
+  63 | Tiled   |   0.00e0
+  63 | TiledPk |   0.00e0
+  63 | TiledMP |  1.91e-5
+  64 | Tiled   |   0.00e0
+  64 | TiledPk |   0.00e0
+  64 | TiledMP |  3.05e-5
+  96 | Tiled   |   0.00e0
+  96 | TiledPk |   0.00e0
+  96 | TiledMP |  6.10e-5
+ 128 | Tiled   |   0.00e0
+ 128 | TiledPk |   0.00e0
+ 128 | TiledMP |  8.39e-5
+ 256 | Tiled   |   0.00e0
+ 256 | TiledPk |   0.00e0
+ 256 | TiledMP |  2.75e-4
+
+Kernel benchmark (seed=0xbadc0de, warmup=2, trials=9)
+Size | Naive_med | Naive_p95 | Tiled_med | Tiled_p95 | TPk_med  | TPk_p95  | TiledMP_med | TiledMP_p95 | Winner   | Scheduler
+-----|----------|----------|----------|----------|---------|---------|------------|------------|----------|----------
+  32 |    0.025 |    0.025 |    0.026 |    0.026 |   0.026 |   0.029 |      0.035 |      0.036 | Naive    | Naive
+  64 |    0.208 |    0.208 |    0.182 |    0.182 |   0.024 |   0.025 |      0.249 |      0.249 | TiledPk  | TiledPacked
+ 128 |    0.282 |    0.302 |    0.296 |    0.328 |   0.148 |   0.152 |      0.372 |      0.429 | TiledPk  | TiledPacked
+ 256 |    2.118 |    2.470 |    1.344 |    1.352 |   0.908 |   0.916 |      1.836 |      1.847 | TiledPk  | TiledPacked
+ 512 |   15.372 |   16.620 |    8.846 |    9.844 |   5.562 |   6.107 |     13.505 |     15.651 | TiledPk  | TiledPacked
+
+Forward+Backward step benchmark (warmup=2, trials=9)
+Size | Mode    | Kernel  | Step_med | Step_p95 | Allocs | GradReservedBytes | GradLiveBytes | ActivationBytes | TempBytes | TotalBytes
+-----|---------|---------|---------|---------|--------|------------------|-------------|----------------|----------|---------
+  64 |    pool | TiledPacked |   0.072 |   0.075 |      3 |            49152 |       49152 |          49152 |     1024 |     99328
+  64 |    plan | TiledPacked |   0.072 |   0.074 |      3 |            49152 |       49152 |          49152 |     1024 |     99328
+ 128 |    pool | TiledPacked |   0.532 |   0.535 |      3 |           196608 |      196608 |         196608 |     2048 |    395264
+ 128 |    plan | TiledPacked |   0.530 |   0.537 |      3 |           196608 |      196608 |         196608 |     2048 |    395264
+ 256 |    pool | TiledPacked |   4.189 |   4.333 |      3 |           786432 |      786432 |         786432 |     4096 |   1576960
+ 256 |    plan | TiledPacked |   4.025 |   4.087 |      3 |           786432 |      786432 |         786432 |     4096 |   1576960
+
+Kernel+Pool interaction experiment (scheduler drives kernel, pool drives grad reuse)
+Size | Kernel | Iters | Time (ms) | Alloc | Reuse | LivePeak | ResidentPeak
+-----|--------|-------|-----------|-------|-------|---------|------------
+  32 | Naive |    10 |     0.305 |    21 |     9 |   86016 |       86016
+  64 | TiledPacked |    10 |     0.662 |    21 |     9 |  425984 |      430080
+ 128 | TiledPacked |    10 |     4.910 |    21 |     9 | 1785856 |     1806336
+ 256 | TiledPacked |     3 |    12.070 |     7 |     2 | 3555328 |     3641344
+ 512 | TiledPacked |     1 |   100.019 |     3 |     0 | 6438912 |     6787072
+
+Global peak memory (bytes): 14008364
+Interaction experiment peak (bytes): 6438912
+Note: global peak tracks the max pool-bytes checked out across the entire process, including all benchmarks; the interaction experiment peak is scoped to that experiment only.

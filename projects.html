@@ -63,6 +63,11 @@
     <div class="project-desc">
       A CPU-based autograd engine in Rust for studying computation and memory use in neural networks. Combines a dynamic computation graph, matrix multiplication kernels, task scheduling, and a reusable pool for gradient memory.
     </div>
+    <figure class="project-figure">
+      <img class="fig-dark" src="/assets/figures/poolgrad/kernels-dark.png" alt="Median time against matrix size for four matrix multiply kernels, on log axes" width="1200" height="630" loading="lazy" decoding="async">
+      <img class="fig-light" src="/assets/figures/poolgrad/kernels-light.png" alt="Median time against matrix size for four matrix multiply kernels, on log axes" width="1200" height="630" loading="lazy" decoding="async">
+      <figcaption>Median time to multiply seeded random square f32 matrices, n = 32 to 512, for four kernels at poolgrad 66f0433; 9 trials after 2 warmups, on Apple M4, Darwin 27.2.0. Packed + SIMD uses NEON on arm64.</figcaption>
+    </figure>
     <div class="project-meta">STACK <span>Rust, Rayon, ARM NEON, x86 AVX2/FMA</span></div>
     <div class="project-meta">ARCH <span>Reverse-mode autograd, kernel scheduler, gradient memory pool</span></div>
     <div class="project-meta">STATUS <span>Open source</span></div>
