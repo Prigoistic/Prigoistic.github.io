@@ -129,7 +129,8 @@ def check_research():
 
 
 FIGURES = {'cheeger': None, 'engram': 'scripts/figures/engram.py', 'poolgrad': 'scripts/figures/poolgrad.py',
-           'ananta-oss': 'scripts/figures/ananta.py', 'm2d2': None}
+           'ananta-oss': 'scripts/figures/ananta.py', 'm2d2': None,
+           'oro': 'scripts/figures/oro.py'}
 
 
 def check_projects():
@@ -155,6 +156,8 @@ def check_projects():
             check((ROOT / script).exists(), f'projects: {prefix} figure script missing: {script}')
         caption = fig[0].find(lambda n: n.tag == 'figcaption')
         check(caption and len(caption[0].all_text().split()) >= 5, f'projects: {prefix} needs a caption saying what was measured')
+    for name in projects:
+        check(any(name.lower().startswith(prefix) for prefix in FIGURES), f'projects: {name} has no entry in FIGURES; every project needs a figure')
 
 
 CHECKS = [check_accent, check_research, check_projects]
