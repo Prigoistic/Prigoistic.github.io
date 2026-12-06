@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "python3 scripts/check_writing.py && node scripts/check_essay.mjs",
+    "check": "python3 scripts/check_writing.py && node scripts/check_essay.mjs && python3 scripts/check_site.py",
     "diagrams": "node scripts/render-essay-diagrams.mjs"
   },
   "dependencies": {
