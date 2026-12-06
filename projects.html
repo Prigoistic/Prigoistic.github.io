@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="images/icon.png" />
-  <link rel="stylesheet" href="/assets/reading.css?v=4"><link rel="stylesheet" href="/assets/site.css?v=1"><script defer src="/assets/reading.js?v=3"></script>
+  <link rel="stylesheet" href="/assets/reading.css?v=4"><link rel="stylesheet" href="/assets/site.css?v=2"><script defer src="/assets/reading.js?v=3"></script>
 </head>
 <body class="reading-site"><a class="skip-link" href="#main-content">Skip to content</a><nav class="reading-nav" aria-label="Main navigation"><a class="brand" href="/index.html">Priyam Ghosh</a><div class="reading-links"><a href="/index.html">About</a><a href="/projects.html" aria-current="page">Projects</a><a href="/experience.html">Experience</a><a href="/research.html">Research</a><a href="/blog.html">Blogs</a><a href="/contact.html">Contact</a><a href="/resume/">Resume</a></div><button type="button" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="theme-icon theme-icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon theme-icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg></button></nav><main id="main-content" class="site-main"><h1 class="page-title">Projects</h1>
   <div class="page-desc">
@@ -65,41 +65,17 @@
 
 
   <div class="project">
-    <h2 class="project-name">Ananta: Scientific and symbolic reasoning</h2>
+    <h2 class="project-name">ananta-oss: Tokenization and fine-tuning for mathematical reasoning</h2>
     <div class="project-desc">
-      An LLM research project for scientific reasoning, mathematics, and formal logic. Combines energy-based objectives with autoregressive generation to study iterative self-correction.
+      The open-source codebase behind the Ananta papers. HMTT, a hybrid math-text tokenizer, splits text into natural-language, LaTeX, and code regions before BPE training, so operators, commands, and subscripted variables stay whole. A Tokenization Fidelity Score measures how much a tokenizer fragments them. The repository also contains a LoRA pipeline that fine-tunes DeepSeek-Math-7B on the DeepMind Mathematics Dataset, with accuracy reported per difficulty level.
     </div>
-    <div class="project-meta">STACK <span>Python, PyTorch, CUDA, LoRA/QLoRA, RLHF</span></div>
-    <div class="project-meta">ARCH <span>Energy-based models, autoregressive decoding, self-play</span></div>
+    <div class="project-meta">STACK <span>Python, PyTorch, Hugging Face tokenizers, TRL, LoRA</span></div>
+    <div class="project-meta">ARCH <span>Region partitioning, constrained BPE, LoRA fine-tuning, per-difficulty evaluation</span></div>
     <div class="project-meta">STATUS <span>Open source</span></div>
     <div class="project-links">
       <a href="https://github.com/Prigoistic/ananta-oss" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
-
-
-  <div class="project">
-    <h2 class="project-name">Whisp</h2>
-    <div class="project-desc">
-      A real-time chat application with saved messages, online presence, typing indicators, and chat rooms. Uses Socket.IO for communication and MongoDB for message storage.
-    </div>
-    <div class="project-meta">STACK <span>TypeScript, Node.js, Express, Socket.IO, MongoDB</span></div>
-    <div class="project-meta">ARCH <span>Event-driven messaging, chat rooms, persistent message storage</span></div>
-    <div class="project-links">
-      <a href="https://github.com/Prigoistic/whisp" target="_blank" rel="noopener">GitHub</a>
-
-    </div>
-  </div>
-
-
-  <div class="project">
-    <h2 class="project-name">Anti-Shuffle</h2>
-    <div class="project-desc">
-      An Android app that groups visually similar photos. Extracts image features and clusters them on the device, keeping photos off external servers.
-    </div>
-    <div class="project-meta">STACK <span>Kotlin, Java, TensorFlow Lite, Android SDK</span></div>
-    <div class="project-meta">ARCH <span>On-device image embeddings and hierarchical clustering</span></div>
-</div>
 
 
   <div class="project">
