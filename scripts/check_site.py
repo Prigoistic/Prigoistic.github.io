@@ -129,7 +129,7 @@ def check_research():
 
 
 FIGURES = {'cheeger': None, 'engram': 'scripts/figures/engram.py', 'poolgrad': 'scripts/figures/poolgrad.py',
-           'ananta-oss': 'scripts/figures/ananta.py', 'm2d2': None,
+           'ananta-oss': 'scripts/figures/ananta.py', 'open hierarchical memory': None,
            'oro': 'scripts/figures/oro.py'}
 
 
