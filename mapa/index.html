@@ -2,13 +2,13 @@
 <html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
     try {
-      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (sessionStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
 <title>Why World Models Need Memory — Priyam Ghosh</title><meta name="description" content="MAPA proposes a memory hierarchy for world-model prediction: an episodic buffer, consolidated landmarks, and gated adaptation. This essay develops the biological motivation, architectural proposal, failure modes, and experiments needed to test it."><link rel="canonical" href="https://prigoistic.me/mapa/">
 <meta property="og:type" content="article"><meta property="og:title" content="Why World Models Need Memory"><meta property="og:description" content="MAPA proposes a memory hierarchy for world-model prediction: an episodic buffer, consolidated landmarks, and gated adaptation. This essay develops the biological motivation, architectural proposal, failure modes, and experiments needed to test it."><meta property="og:url" content="https://prigoistic.me/mapa/"><meta property="og:image" content="https://prigoistic.me/assets/covers/prints/mapa.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/markdown" href="https://prigoistic.me/mapa/index.md" title="Markdown"><link rel="icon" href="/images/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script defer src="/assets/reading.js?v=3"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="document.querySelectorAll('.article-equation').forEach(el=>katex.render(el.textContent.trim(),el,{displayMode:true,throwOnError:false}));renderMathInElement(document.querySelector('.article-content'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script><style>
+<script defer src="/assets/reading.js?v=4"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="document.querySelectorAll('.article-equation').forEach(el=>katex.render(el.textContent.trim(),el,{displayMode:true,throwOnError:false}));renderMathInElement(document.querySelector('.article-content'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script><style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
@@ -163,8 +163,8 @@ document.addEventListener('DOMContentLoaded', function() {
       <a href="/index.html">Priyam Ghosh</a>
       <img src="/assets/index-weave.svg" alt="" width="240" height="96">
     </div>
-    <nav aria-label="Index">
-      <a href="/index.html">Index</a>
+    <nav aria-label="Main navigation">
+      <a href="/index.html">Home</a>
       <a href="/projects.html">Projects</a>
       <a href="/experience.html">Experience</a>
       <a href="/research.html">Research</a>

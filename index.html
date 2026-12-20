@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     try {
-      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (sessionStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
   <title>Priyam Ghosh | ML Systems and Research</title>
@@ -16,8 +16,9 @@
   <link rel="preload" href="/assets/fonts/courier-prime.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/assets/portfolio.css">
   <link rel="stylesheet" href="/assets/portfolio-home.css">
-  <script defer src="/assets/reading.js?v=3"></script>
+  <script defer src="/assets/reading.js?v=4"></script>
   <script defer src="/assets/margin-print.js"></script>
+  <script type="module" src="/assets/preview-motion.js"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -26,8 +27,8 @@
       <h1>Priyam Ghosh</h1>
       <img src="/assets/index-weave.svg" alt="" width="240" height="96">
     </div>
-    <nav aria-label="Index">
-      <span>Index</span>
+    <nav aria-label="Main navigation">
+      <span>Home</span>
       <a href="/projects.html">Projects</a>
       <a href="/experience.html">Experience</a>
       <a href="/research.html">Research</a>

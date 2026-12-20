@@ -6,7 +6,7 @@
 
 :root {
   --ink: #252522;
-  --paper: #faf9f5;
+  --paper: #f2eee4;
   --heading: clamp(20px, 1.95vw, 30px);
   --gutter: 27%;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -147,3 +147,6 @@ body::after {
   .masthead nav { font-size: 14px; }
   body:not(.reading-site) { font-size: 16px; }
 }
+
+.print-frame { display: block; position: relative; }
+.print-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

@@ -6,7 +6,7 @@
     themeButton.setAttribute('aria-label', label);
     themeButton.setAttribute('title', label);
   }
-  themeButton?.addEventListener('click', () => { const dark = document.documentElement.dataset.theme !== 'dark'; document.documentElement.dataset.theme = dark ? 'dark' : 'light'; try {localStorage.setItem('theme', dark ? 'dark' : 'light');} catch {} themeLabel(); });
+  themeButton?.addEventListener('click', () => { const dark = document.documentElement.dataset.theme !== 'dark'; document.documentElement.dataset.theme = dark ? 'dark' : 'light'; try {sessionStorage.setItem('theme', dark ? 'dark' : 'light');} catch {} themeLabel(); });
   themeLabel();
   const content = document.querySelector('.article-content'), panel = document.querySelector('.agent-panel');
   let markdown = '', loading;
