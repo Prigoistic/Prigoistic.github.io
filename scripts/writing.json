@@ -132,6 +132,7 @@
   },
   {
     "path": "mapa/interview/index.html",
+    "thumbnail": "mapa-interview",
     "title": "How to Walk Someone Through the MAPA Proposal",
     "cover": "mapa",
     "published": null,

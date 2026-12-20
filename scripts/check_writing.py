@@ -26,6 +26,21 @@ def local_path(url, source):
         path = path/'index.html'
     return path
 
+prints = {urlsplit(item['canonical']).path: item.get('thumbnail', item['cover']) for item in items}
+check(len(set(prints.values())) == len(items), 'Two articles share a thumbnail')
+for page, container in [('blog.html', 'post-grid'), ('index.html', 'stories')]:
+    root = Tree((ROOT/page).read_text()).root
+    grid = next(root.find(lambda n: container in n.attrs.get('class', '').split()))
+    links = list(grid.find(lambda n: n.tag == 'a'))
+    if page == 'blog.html':
+        check(collections.Counter(n.attrs['href'] for n in links) == collections.Counter(prints.keys()),
+              'Writing grid does not match the catalogue')
+    for link in links:
+        slug = prints.get(link.attrs['href'])
+        expected = f'/assets/covers/prints/{slug}.webp'
+        images = [img.attrs.get('src') for img in link.find(lambda n: n.tag == 'img')]
+        check(images == [expected] and (ROOT/expected[1:]).is_file(), f'{page}: expected {expected}')
+
 for item in items:
     source = ROOT/item['path']
     tree = Tree(source.read_text())
@@ -39,6 +54,11 @@ for item in items:
     data = next(n.text() for n in all_nodes if n.attrs.get('type') == 'application/ld+json')
     schema = json.loads(data)
     check(schema['headline'] == item['title'], f'{source.name}: structured-data title mismatch')
+    slug = prints[urlsplit(canonical).path]
+    preview = f'https://prigoistic.me/assets/covers/prints/{slug}.jpg'
+    og = [n.attrs.get('content') for n in all_nodes if n.attrs.get('property') == 'og:image']
+    check(og == [preview] and schema.get('image') == preview and local_path(preview, source).is_file(),
+          f'{source}: incorrect or missing article preview')
     for n in all_nodes:
         for attribute in ['src', 'href']:
             url = n.attrs.get(attribute)

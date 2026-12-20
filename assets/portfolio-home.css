@@ -1,0 +1,67 @@
+p {
+  max-width: 66ch;
+  margin: 0;
+  letter-spacing: -.03em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+p + p { margin-top: 1.15em; }
+.intro {
+  font-size: clamp(22px, 2.02vw, 32px);
+  line-height: 1.29;
+  max-width: 56ch;
+  letter-spacing: -.034em;
+}
+.name, .org, .previous { white-space: nowrap; }
+.org img {
+  width: 1.12em;
+  height: 1.12em;
+  vertical-align: -.22em;
+  margin-right: .27em;
+}
+.org .meta { width: 1.36em; height: 1.36em; vertical-align: -.34em; margin-right: .12em; }
+.org .jpl { width: 2.16em; height: .67em; vertical-align: -.03em; }
+:root[data-theme=light] .org .meta { mix-blend-mode: multiply; }
+[data-theme=dark] .org .meta { filter: invert(1); mix-blend-mode: screen; }
+[data-theme=dark] .org .berkeley { background: #faf9f5; border-radius: 50%; }
+.name img {
+  display: inline-block;
+  width: 1.7em;
+  height: 1.7em;
+  vertical-align: middle;
+  margin: -.32em .02em -.2em -.18em;
+  mix-blend-mode: multiply;
+}
+[data-theme=dark] .name img { filter: invert(1); mix-blend-mode: screen; }
+@media (min-width: 440px) { .intro mark { white-space: nowrap; } }
+h2 { position: relative; margin: 64px 0 22px; }
+small { font: inherit; position: absolute; right: 104%; }
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 24px;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 27%, transparent);
+  font-size: 18px;
+}
+.stories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  font-size: 20px;
+  line-height: 1.15;
+}
+.stories img { display: block; width: 100%; height: auto; margin-bottom: 14px; }
+@media (max-width: 800px) {
+  .intro { font-size: 21px; }
+  .row { font-size: 16px; gap: 6px; grid-template-columns: 1fr auto; }
+  .row span { grid-area: 2 / 1 / 3 / 3; font-size: 14px; }
+  .stories { grid-template-columns: 1fr; gap: 34px; }
+}
+@media (max-width: 680px) {
+  small { position: static; margin-right: .6em; }
+  h2 { margin: 44px 0 18px; }
+}
+@media (max-width: 374px) {
+  .intro { font-size: 19px; }
+}

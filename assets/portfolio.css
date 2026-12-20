@@ -1,0 +1,149 @@
+@font-face {
+  font-family: "Courier Prime";
+  src: url("fonts/courier-prime.ttf");
+  font-display: swap;
+}
+
+:root {
+  --ink: #252522;
+  --paper: #faf9f5;
+  --heading: clamp(20px, 1.95vw, 30px);
+  --gutter: 27%;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --type: "Courier Prime", Courier, monospace;
+  --muted: #63635c;
+  --rule: #c8c7bd;
+  --wash: #f0eee7;
+  --accent: #71570d;
+  color-scheme: light;
+}
+:root[data-theme=dark] {
+  --ink: #ecece6;
+  --paper: #1b1c1c;
+  --muted: #b1b2a8;
+  --rule: #53554e;
+  --wash: #272925;
+  --accent: #e6d98a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body:not(.reading-site) {
+  margin: auto;
+  width: min(91%, 1370px);
+  padding: 36px 0 48px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 20px/1.44 var(--type);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .072;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='.86' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23noise)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+.skip-link:not(:focus) { position: absolute; top: -100px; }
+:is(.masthead, .sheet, .colophon) a { color: inherit; text-decoration: none; }
+:is(.masthead, .sheet, .colophon) a:is(:hover,:focus-visible), .sheet p a {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.sheet p a { text-decoration-thickness: 1px; }
+.sheet p a:hover { text-decoration-thickness: 2px; }
+.masthead, .sheet h2, .stories, .colophon {
+  font: 700 var(--heading)/1.08 var(--sans);
+  letter-spacing: -.034em;
+}
+.masthead [aria-current] {
+  background: linear-gradient(transparent 60%, #fae78c 60%);
+}
+[data-theme=dark] .masthead [aria-current] {
+  background: linear-gradient(transparent 60%, #76532e 60%);
+}
+.masthead {
+  display: grid;
+  grid-template-columns: var(--gutter) 1fr auto;
+  align-items: start;
+}
+.byline h1 { font: inherit; margin: 0; }
+.byline img {
+  display: block;
+  width: 64.8%;
+  height: auto;
+  margin-top: .9em;
+}
+[data-theme=dark] .byline img { filter: invert(1) hue-rotate(180deg); }
+.masthead nav { display: grid; justify-items: start; }
+.masthead nav > :first-child { margin-bottom: .84em; }
+.sheet {
+  position: relative;
+  padding-left: var(--gutter);
+  margin-top: clamp(55px, 5vw, 84px);
+}
+[data-theme=dark] .margin-print { filter: invert(1) hue-rotate(180deg); }
+.margin-print {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 17.5%;
+  height: 100%;
+  pointer-events: none;
+}
+.sheet mark {
+  color: #252521;
+  background: #fae78c;
+  padding: 0 .09em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.sheet .peach { background: #ffb475; }
+.colophon {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 17px;
+  margin-top: 96px;
+}
+.colophon a:last-child { margin-left: auto; }
+.colophon button { padding: 6px; color: inherit; background: none; border: none; cursor: pointer; }
+.theme-icon { display: block; }
+.theme-icon-sun, [data-theme=dark] .theme-icon-moon { display: none; }
+[data-theme=dark] .theme-icon-sun { display: block; }
+
+@media (max-width: 1050px) {
+  body:not(.reading-site) { font-size: 17px; }
+}
+@media (max-width: 800px) {
+  body:not(.reading-site) { width: 90%; padding: 24px 0; }
+  .masthead { grid-template-columns: 1fr auto; gap: 22px; position: relative; }
+  .byline img {
+    position: absolute;
+    width: 60px;
+    top: -4px;
+    left: 55%;
+    transform: translateX(-50%);
+    margin: 0;
+  }
+  .masthead nav {
+    grid-area: 2 / 1 / 3 / 3;
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+  }
+  .masthead nav > :first-child { display: none; }
+  .sheet { margin-top: 36px; }
+  .colophon { gap: 12px; font-size: 14px; margin-top: 56px; }
+}
+@media (max-width: 680px) {
+  .sheet { padding-left: 14%; }
+  .margin-print { width: 10%; }
+  .colophon a:last-child { margin-left: 0; }
+}
+@media (max-width: 374px) {
+  .byline img { width: 42px; top: 1px; left: 56%; }
+  .masthead nav { font-size: 14px; }
+  body:not(.reading-site) { font-size: 16px; }
+}

@@ -2,6 +2,7 @@
 """Check accent contrast, research entries, and project figures."""
 from html.parser import HTMLParser
 from pathlib import Path
+import json
 import re
 import sys
 
@@ -160,7 +161,32 @@ def check_projects():
         check(any(name.lower().startswith(prefix) for prefix in FIGURES), f'projects: {name} has no entry in FIGURES; every project needs a figure')
 
 
-CHECKS = [check_accent, check_research, check_projects]
+def check_navigation():
+    sections = ['projects', 'experience', 'research', 'blog', 'contact']
+    links = [f'/{key}.html' for key in sections]
+    articles = json.loads((ROOT / 'scripts/writing.json').read_text())
+    pages = {f'{key}.html': key for key in ['index', *sections]}
+    pages.update({item['path']: 'blog' for item in articles})
+    for file, section in pages.items():
+        root = page(file)
+        headers = root.find(has_class('masthead'))
+        check(len(headers) == 1, f'{file}: expected one masthead')
+        if not headers:
+            continue
+        anchors = headers[0].find(lambda n: n.tag == 'a')
+        destinations = [a.attrs.get('href') for a in anchors]
+        check([url for url in destinations if url != '/index.html'] == links, f'{file}: inconsistent navigation')
+        if section != 'index':
+            check('/index.html' in destinations, f'{file}: missing home link')
+            current = [a.attrs.get('href') for a in anchors if a.attrs.get('aria-current') == 'page']
+            check(current == [f'/{section}.html'], f'{file}: wrong active section')
+        check(len(root.find(lambda n: 'data-theme-toggle' in n.attrs)) == 1, f'{file}: expected one theme switch')
+        if file == f'{section}.html' and section in sections:
+            prints = root.find(has_class('margin-print'))
+            check([n.attrs.get('data-print') for n in prints] == [section], f'{file}: wrong margin print')
+
+
+CHECKS = [check_accent, check_research, check_projects, check_navigation]
 
 if __name__ == '__main__':
     for fn in CHECKS:

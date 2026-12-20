@@ -1,123 +1,155 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark';}catch{document.documentElement.dataset.theme='dark';}</script>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Priyam Ghosh</title>
   <meta name="description" content="Selected projects by Priyam Ghosh in machine learning systems and applied research." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="images/icon.png" />
-  <link rel="stylesheet" href="/assets/reading.css?v=5"><link rel="stylesheet" href="/assets/site.css?v=3"><script defer src="/assets/reading.js?v=3"></script>
+
+  <link rel="preload" href="/assets/fonts/courier-prime.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/portfolio.css">
+  <link rel="stylesheet" href="/assets/sections.css">
+  <script defer src="/assets/reading.js?v=3"></script>
+  <script defer src="/assets/section-prints.js"></script>
 </head>
-<body class="reading-site"><a class="skip-link" href="#main-content">Skip to content</a><nav class="reading-nav" aria-label="Main navigation"><a class="brand" href="/index.html">Priyam Ghosh</a><div class="reading-links"><a href="/index.html">About</a><a href="/projects.html" aria-current="page">Projects</a><a href="/experience.html">Experience</a><a href="/research.html">Research</a><a href="/blog.html">Blogs</a><a href="/contact.html">Contact</a></div><button type="button" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="theme-icon theme-icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon theme-icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg></button></nav><main id="main-content" class="site-main"><h1 class="page-title">Projects</h1>
-  <p class="page-desc">Selected work in machine learning systems and applied research.</p>
-
-  <section aria-labelledby="ml-systems">
-    <h2 class="section-label" id="ml-systems">Machine learning systems</h2>
-    <article class="project">
-      <h3 class="project-name">engram: Vector memory engine</h3>
-      <div class="project-desc">
-        A vector memory engine written in Rust that works with Redis clients through the RESP protocol. Uses HNSW for similarity search, SIMD distance calculations, and a write-ahead log for recovery.
-      </div>
-      <figure class="project-figure">
-        <img class="fig-dark" src="/assets/figures/engram/recall-qps-dark.png" alt="Recall@10 against queries per second for engram as EF varies" width="1200" height="630" loading="lazy" decoding="async">
-        <img class="fig-light" src="/assets/figures/engram/recall-qps-light.png" alt="Recall@10 against queries per second for engram as EF varies" width="1200" height="630" loading="lazy" decoding="async">
-        <figcaption>Recall@10 vs queries per second on 100k GloVe-100 vectors (cosine), 1k held-out queries, exact ground truth. At EF 80: recall 0.96, measured end to end from a Python client over loopback on Apple M4, Darwin 27.2.0. p50 0.18–0.20 ms across three runs; p99 0.24–0.27 ms in two runs and 1.6 ms in one. Recall was identical across runs; QPS at EF 80 ranged 3,920–5,528.</figcaption>
-      </figure>
-      <div class="project-meta">STACK <span>Rust, libc, ARM NEON, x86 AVX2/FMA</span></div>
-      <div class="project-meta">ARCH <span>HNSW index, event loop, search workers, write-ahead log and snapshots</span></div>
-      <div class="project-meta">STATUS <span>Open source</span></div>
-      <div class="project-links">
-        <a href="https://github.com/Prigoistic/engram" target="_blank" rel="noopener">GitHub</a>
-        <a href="/blog/engram.html">Blog</a>
-      </div>
-    </article>
-    <article class="project">
-      <h3 class="project-name">Poolgrad: Autograd and memory management</h3>
-      <div class="project-desc">
-        A CPU-based autograd engine in Rust for studying computation and memory use in neural networks. Combines a dynamic computation graph, matrix multiplication kernels, task scheduling, and a reusable pool for gradient memory.
-      </div>
-      <figure class="project-figure">
-        <img class="fig-dark" src="/assets/figures/poolgrad/kernels-dark.png" alt="Median time against matrix size for four matrix multiply kernels, on log axes" width="1200" height="630" loading="lazy" decoding="async">
-        <img class="fig-light" src="/assets/figures/poolgrad/kernels-light.png" alt="Median time against matrix size for four matrix multiply kernels, on log axes" width="1200" height="630" loading="lazy" decoding="async">
-        <figcaption>Median time to multiply seeded random square f32 matrices, n = 32 to 512, for four kernels at poolgrad 66f0433; 9 trials after 2 warmups, on Apple M4, Darwin 27.2.0. Packed + SIMD uses NEON on arm64. In a clean rerun under load, packed + SIMD at n = 512 matched within 1%; naive and tiled were up to 35% slower.</figcaption>
-      </figure>
-      <div class="project-meta">STACK <span>Rust, Rayon, ARM NEON, x86 AVX2/FMA</span></div>
-      <div class="project-meta">ARCH <span>Reverse-mode autograd, kernel scheduler, gradient memory pool</span></div>
-      <div class="project-meta">STATUS <span>Open source</span></div>
-      <div class="project-links">
-        <a href="https://github.com/Prigoistic/poolgrad" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </article>
-    <article class="project">
-      <h3 class="project-name">Oro</h3>
-      <div class="project-desc">
-        A simulator that generates training datasets from grid-based environments. Supports configurable physics, agent policies, and collision rules, with repeatable runs and batch export.
-      </div>
-      <figure class="project-figure">
-        <img class="fig-dark" src="/assets/figures/oro/thumb-dark.png" alt="Grid environment with walls and three agent trajectories" width="1200" height="630" loading="lazy" decoding="async">
-        <img class="fig-light" src="/assets/figures/oro/thumb-light.png" alt="Grid environment with walls and three agent trajectories" width="1200" height="630" loading="lazy" decoding="async">
-        <figcaption>Illustration of a grid environment with three agent trajectories.</figcaption>
-      </figure>
-      <div class="project-meta">STACK <span>Python, NumPy, JSON Schema</span></div>
-      <div class="project-meta">ARCH <span>Deterministic simulation, state machines, batch export</span></div>
-    </article>
-  </section>
-
-  <section aria-labelledby="research-code">
-    <h2 class="section-label" id="research-code">Research code</h2>
-    <article class="project">
-      <h3 class="project-name">Open Hierarchical Memory: An implementation of ZHA</h3>
-      <div class="project-desc">
-        A CPU reference implementation of Zyphra Hierarchical Attention (ZHA) for causal sparse attention. Uses a tree of learned summaries to estimate attention mass, route queries with top-p traversal, and compute attention on the selected original keys and values. Includes persistent working memory, reversible forgetting, and offline replay that updates the router.
-      </div>
-      <figure class="project-figure">
-        <img src="/assets/figures/open-hierarchical-memory.webp" alt="Memory Observatory showing dormant, active, recovered, and returned evidence" width="1920" height="1080" loading="lazy" decoding="async">
-        <figcaption>In the recorded comparison, hierarchical, exact, and graph recovery each solved 22 of 24 worlds. Inspect the routes and failures in the Observatory.</figcaption>
-      </figure>
-      <div class="project-links">
-        <a href="https://github.com/Prigoistic/open-hierarchical-memory" target="_blank" rel="noopener">Implementation</a>
-        <a href="https://recall-observatory.vercel.app/" target="_blank" rel="noopener">Memory Observatory</a>
-        <a href="https://arxiv.org/abs/2610.42112" target="_blank" rel="noopener">ZHA paper</a>
-      </div>
-    </article>
-    <article class="project">
-      <h3 class="project-name">cheeger: Differentiable image segmentation</h3>
-      <div class="project-desc">
-        A PyTorch library that treats image features as a graph and learns to segment them using spectral methods. Includes custom graph operators, a differentiable eigensolver, and an experimental U-Net segmentation head.
-      </div>
-      <figure class="project-figure">
-        <img src="/assets/figures/cheeger/cheeger_snapshot.png" alt="cheeger conv and spectral heads overfitting one synthetic toy scene, with learned response, Laplacian spectrum and spectral embedding" width="1950" height="910" loading="lazy" decoding="async">
-        <figcaption>Both heads overfitting one synthetic 12×12 scene (144-node graph, k = 8): conv head mIoU 1.00, spectral head 0.51. From the cheeger write-up; no Cityscapes result yet.</figcaption>
-      </figure>
-      <div class="project-meta">STACK <span>Python, PyTorch, NumPy and SciPy for validation</span></div>
-      <div class="project-meta">ARCH <span>Graph Laplacians, differentiable eigensolver, learned spectral response</span></div>
-      <div class="project-meta">STATUS <span>Open source</span></div>
-      <div class="project-links">
-        <a href="https://github.com/Prigoistic/cheeger" target="_blank" rel="noopener">GitHub</a>
-        <a href="/blog/cheeger.html">Write-up</a>
-      </div>
-    </article>
-    <article class="project">
-      <h3 class="project-name">ananta-oss: Tokenization and fine-tuning for mathematical reasoning</h3>
-      <div class="project-desc">
-        The open-source codebase behind the Ananta papers. HMTT, a hybrid math-text tokenizer, splits text into natural-language, LaTeX, and code regions before BPE training, so operators, commands, and subscripted variables stay whole. A Tokenization Fidelity Score measures how much a tokenizer fragments them. The repository also contains a LoRA pipeline that fine-tunes DeepSeek-Math-7B on the DeepMind Mathematics Dataset, with accuracy reported per difficulty level.
-      </div>
-      <figure class="project-figure">
-        <img class="fig-dark" src="/assets/figures/ananta-oss/math-tokens-dark.png" alt="Scatter of HMTT tokens against GPT-2 BPE tokens per problem, math content only, with a dashed y = x line" width="1200" height="630" loading="lazy" decoding="async">
-        <img class="fig-light" src="/assets/figures/ananta-oss/math-tokens-light.png" alt="Scatter of HMTT tokens against GPT-2 BPE tokens per problem, math content only, with a dashed y = x line" width="1200" height="630" loading="lazy" decoding="async">
-        <figcaption>Tokens per problem, HMTT MathTokenizer vs GPT-2 byte-level BPE, one point per problem, counted over the math regions as located by the ananta-oss TextPartitioner: 181 of the first 200 MATH algebra problems (EleutherAI/hendrycks_math, config algebra, split test). Median per-problem ratio HMTT/GPT-2 is 0.83 (HMTT fewer tokens on 125 problems, more on 23, equal on 33). Points far above the line are prose the partitioner labelled as math after an escaped dollar sign (4 problems) or Asymptote drawing code (1 problem); HMTT splits these into characters or short pieces. Across the 203 commands in ASCII math regions, GPT-2 splits each LaTeX command into a mean of 2.5 tokens, while HMTT keeps each as one. ananta-oss commit 4ec72a6, Apple M4, Darwin 27.2.0; tokenization is deterministic.</figcaption>
-      </figure>
-      <div class="project-meta">STACK <span>Python, PyTorch, Hugging Face tokenizers, TRL, LoRA</span></div>
-      <div class="project-meta">ARCH <span>Region partitioning, constrained BPE, LoRA fine-tuning, per-difficulty evaluation</span></div>
-      <div class="project-meta">STATUS <span>Open source</span></div>
-      <div class="project-links">
-        <a href="https://github.com/Prigoistic/ananta-oss" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </article>
-  </section>
-
-  </main><footer class="reading-footer"><span>© 2026 Priyam Ghosh</span><div class="footer-links"><a href="https://linkedin.com/in/prigoistic" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/prigoistic" target="_blank" rel="noopener">X</a><a href="https://github.com/prigoistic" target="_blank" rel="noopener">GitHub</a></div></footer></body></html>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead">
+    <div class="byline">
+      <a href="/index.html">Priyam Ghosh</a>
+      <img src="/assets/index-weave.svg" alt="" width="240" height="96">
+    </div>
+    <nav aria-label="Index">
+      <a href="/index.html">Index</a>
+      <a href="/projects.html" aria-current="page">Projects</a>
+      <a href="/experience.html">Experience</a>
+      <a href="/research.html">Research</a>
+      <a href="/blog.html">Writing</a>
+    </nav>
+    <a href="/contact.html">Contact ↗</a>
+  </header>
+  <div class="sheet">
+    <canvas class="margin-print" data-print="projects" aria-hidden="true"></canvas>
+    <main id="main-content" class="site-main">
+      <h1 class="page-title">Projects</h1>
+      <p class="page-desc">Selected work in <mark>machine learning systems</mark> and <mark class="peach">applied research</mark>.</p>
+      <section aria-labelledby="ml-systems">
+        <h2 class="section-label" id="ml-systems">Machine learning systems</h2>
+        <article class="project" id="engram">
+          <h3 class="project-name">engram: Vector memory engine</h3>
+          <div class="project-desc">
+            A vector memory engine written in Rust that works with Redis clients through the RESP protocol. Uses HNSW for similarity search, SIMD distance calculations, and a write-ahead log for recovery.
+          </div>
+          <figure class="project-figure">
+            <a href="/assets/figures/engram/recall-qps-dark.png"><img class="fig-dark" src="/assets/figures/engram/recall-qps-dark.png" alt="Recall@10 against queries per second for engram as EF varies" width="1200" height="630" loading="lazy" decoding="async"></a>
+            <a href="/assets/figures/engram/recall-qps-light.png"><img class="fig-light" src="/assets/figures/engram/recall-qps-light.png" alt="Recall@10 against queries per second for engram as EF varies" width="1200" height="630" loading="lazy" decoding="async"></a>
+            <figcaption>Recall@10 vs queries per second on 100k GloVe-100 vectors (cosine), 1k held-out queries, exact ground truth. At EF 80: recall 0.96, measured end to end from a Python client over loopback on Apple M4, Darwin 27.2.0. p50 0.18–0.20 ms across three runs; p99 0.24–0.27 ms in two runs and 1.6 ms in one. Recall was identical across runs; QPS at EF 80 ranged 3,920–5,528.</figcaption>
+          </figure>
+          <div class="project-meta">STACK <span>Rust, libc, ARM NEON, x86 AVX2/FMA</span></div>
+          <div class="project-meta">ARCH <span>HNSW index, event loop, search workers, write-ahead log and snapshots</span></div>
+          <div class="project-meta">STATUS <span>Open source</span></div>
+          <div class="project-links">
+            <a href="https://github.com/Prigoistic/engram" target="_blank" rel="noopener">GitHub</a>
+            <a href="/blog/engram.html">Blog</a>
+          </div>
+        </article>
+        <article class="project" id="poolgrad">
+          <h3 class="project-name">Poolgrad: Autograd and memory management</h3>
+          <div class="project-desc">
+            A CPU-based autograd engine in Rust for studying computation and memory use in neural networks. Combines a dynamic computation graph, matrix multiplication kernels, task scheduling, and a reusable pool for gradient memory.
+          </div>
+          <figure class="project-figure">
+            <a href="/assets/figures/poolgrad/kernels-dark.png"><img class="fig-dark" src="/assets/figures/poolgrad/kernels-dark.png" alt="Median time against matrix size for four matrix multiply kernels, on log axes" width="1200" height="630" loading="lazy" decoding="async"></a>
+            <a href="/assets/figures/poolgrad/kernels-light.png"><img class="fig-light" src="/assets/figures/poolgrad/kernels-light.png" alt="Median time against matrix size for four matrix multiply kernels, on log axes" width="1200" height="630" loading="lazy" decoding="async"></a>
+            <figcaption>Median time to multiply seeded random square f32 matrices, n = 32 to 512, for four kernels at poolgrad 66f0433; 9 trials after 2 warmups, on Apple M4, Darwin 27.2.0. Packed + SIMD uses NEON on arm64. In a clean rerun under load, packed + SIMD at n = 512 matched within 1%; naive and tiled were up to 35% slower.</figcaption>
+          </figure>
+          <div class="project-meta">STACK <span>Rust, Rayon, ARM NEON, x86 AVX2/FMA</span></div>
+          <div class="project-meta">ARCH <span>Reverse-mode autograd, kernel scheduler, gradient memory pool</span></div>
+          <div class="project-meta">STATUS <span>Open source</span></div>
+          <div class="project-links">
+            <a href="https://github.com/Prigoistic/poolgrad" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+        <article class="project">
+          <h3 class="project-name">Oro</h3>
+          <div class="project-desc">
+            A simulator that generates training datasets from grid-based environments. Supports configurable physics, agent policies, and collision rules, with repeatable runs and batch export.
+          </div>
+          <figure class="project-figure">
+            <a href="/assets/figures/oro/thumb-dark.png"><img class="fig-dark" src="/assets/figures/oro/thumb-dark.png" alt="Grid environment with walls and three agent trajectories" width="1200" height="630" loading="lazy" decoding="async"></a>
+            <a href="/assets/figures/oro/thumb-light.png"><img class="fig-light" src="/assets/figures/oro/thumb-light.png" alt="Grid environment with walls and three agent trajectories" width="1200" height="630" loading="lazy" decoding="async"></a>
+            <figcaption>Illustration of a grid environment with three agent trajectories.</figcaption>
+          </figure>
+          <div class="project-meta">STACK <span>Python, NumPy, JSON Schema</span></div>
+          <div class="project-meta">ARCH <span>Deterministic simulation, state machines, batch export</span></div>
+        </article>
+      </section>
+      <section aria-labelledby="research-code">
+        <h2 class="section-label" id="research-code">Research code</h2>
+        <article class="project" id="open-hierarchical-memory">
+          <h3 class="project-name">Open Hierarchical Memory: An implementation of ZHA</h3>
+          <div class="project-desc">
+            A CPU reference implementation of Zyphra Hierarchical Attention (ZHA) for causal sparse attention. Uses a tree of learned summaries to estimate attention mass, route queries with top-p traversal, and compute attention on the selected original keys and values. Includes persistent working memory, reversible forgetting, and offline replay that updates the router.
+          </div>
+          <figure class="project-figure">
+            <a href="/assets/figures/open-hierarchical-memory.webp"><img src="/assets/figures/open-hierarchical-memory.webp" alt="Memory Observatory showing dormant, active, recovered, and returned evidence" width="1920" height="1080" loading="lazy" decoding="async"></a>
+            <figcaption>In the recorded comparison, hierarchical, exact, and graph recovery each solved 22 of 24 worlds. Inspect the routes and failures in the Observatory.</figcaption>
+          </figure>
+          <div class="project-links">
+            <a href="https://github.com/Prigoistic/open-hierarchical-memory" target="_blank" rel="noopener">Implementation</a>
+            <a href="https://recall-observatory.vercel.app/" target="_blank" rel="noopener">Memory Observatory</a>
+            <a href="https://arxiv.org/abs/2610.42112" target="_blank" rel="noopener">ZHA paper</a>
+          </div>
+        </article>
+        <article class="project">
+          <h3 class="project-name">cheeger: Differentiable image segmentation</h3>
+          <div class="project-desc">
+            A PyTorch library that treats image features as a graph and learns to segment them using spectral methods. Includes custom graph operators, a differentiable eigensolver, and an experimental U-Net segmentation head.
+          </div>
+          <figure class="project-figure">
+            <a href="/assets/figures/cheeger/cheeger_snapshot.png"><img src="/assets/figures/cheeger/cheeger_snapshot.png" alt="cheeger conv and spectral heads overfitting one synthetic toy scene, with learned response, Laplacian spectrum and spectral embedding" width="1950" height="910" loading="lazy" decoding="async"></a>
+            <figcaption>Both heads overfitting one synthetic 12×12 scene (144-node graph, k = 8): conv head mIoU 1.00, spectral head 0.51. From the cheeger write-up; no Cityscapes result yet.</figcaption>
+          </figure>
+          <div class="project-meta">STACK <span>Python, PyTorch, NumPy and SciPy for validation</span></div>
+          <div class="project-meta">ARCH <span>Graph Laplacians, differentiable eigensolver, learned spectral response</span></div>
+          <div class="project-meta">STATUS <span>Open source</span></div>
+          <div class="project-links">
+            <a href="https://github.com/Prigoistic/cheeger" target="_blank" rel="noopener">GitHub</a>
+            <a href="/blog/cheeger.html">Write-up</a>
+          </div>
+        </article>
+        <article class="project">
+          <h3 class="project-name">ananta-oss: Tokenization and fine-tuning for mathematical reasoning</h3>
+          <div class="project-desc">
+            The open-source codebase behind the Ananta papers. HMTT, a hybrid math-text tokenizer, splits text into natural-language, LaTeX, and code regions before BPE training, so operators, commands, and subscripted variables stay whole. A Tokenization Fidelity Score measures how much a tokenizer fragments them. The repository also contains a LoRA pipeline that fine-tunes DeepSeek-Math-7B on the DeepMind Mathematics Dataset, with accuracy reported per difficulty level.
+          </div>
+          <figure class="project-figure">
+            <a href="/assets/figures/ananta-oss/math-tokens-dark.png"><img class="fig-dark" src="/assets/figures/ananta-oss/math-tokens-dark.png" alt="Scatter of HMTT tokens against GPT-2 BPE tokens per problem, math content only, with a dashed y = x line" width="1200" height="630" loading="lazy" decoding="async"></a>
+            <a href="/assets/figures/ananta-oss/math-tokens-light.png"><img class="fig-light" src="/assets/figures/ananta-oss/math-tokens-light.png" alt="Scatter of HMTT tokens against GPT-2 BPE tokens per problem, math content only, with a dashed y = x line" width="1200" height="630" loading="lazy" decoding="async"></a>
+            <figcaption>Tokens per problem, HMTT MathTokenizer vs GPT-2 byte-level BPE, one point per problem, counted over the math regions as located by the ananta-oss TextPartitioner: 181 of the first 200 MATH algebra problems (EleutherAI/hendrycks_math, config algebra, split test). Median per-problem ratio HMTT/GPT-2 is 0.83 (HMTT fewer tokens on 125 problems, more on 23, equal on 33). Points far above the line are prose the partitioner labelled as math after an escaped dollar sign (4 problems) or Asymptote drawing code (1 problem); HMTT splits these into characters or short pieces. Across the 203 commands in ASCII math regions, GPT-2 splits each LaTeX command into a mean of 2.5 tokens, while HMTT keeps each as one. ananta-oss commit 4ec72a6, Apple M4, Darwin 27.2.0; tokenization is deterministic.</figcaption>
+          </figure>
+          <div class="project-meta">STACK <span>Python, PyTorch, Hugging Face tokenizers, TRL, LoRA</span></div>
+          <div class="project-meta">ARCH <span>Region partitioning, constrained BPE, LoRA fine-tuning, per-difficulty evaluation</span></div>
+          <div class="project-meta">STATUS <span>Open source</span></div>
+          <div class="project-links">
+            <a href="https://github.com/Prigoistic/ananta-oss" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer class="colophon">
+      <a href="https://github.com/prigoistic">GitHub ↗</a>
+      <a href="https://x.com/prigoistic">X ↗</a>
+      <a href="https://linkedin.com/in/prigoistic">LinkedIn ↗</a>
+      <button type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="theme-icon theme-icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon theme-icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

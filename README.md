@@ -4,9 +4,10 @@ Personal portfolio — research, projects, and writing.
 
 Built with plain HTML/CSS. Deployed via GitHub Pages.
 
-All pages share the navigation, themes, typography and compact wide layout in
-`assets/reading.css`, `assets/site.css` and `assets/reading.js`. The site layer
-also styles project entries, experience timelines, and contact rows. `assets/research.css` provides publication-specific structure.
+The shared typography, navigation and themes live in `assets/portfolio.css`
+and `assets/reading.js`. The index uses `assets/portfolio-home.css` and
+`assets/margin-print.js`. The five sections use `assets/sections.css` and
+`assets/section-prints.js`. Publication styles live in `assets/research.css`.
 
 Publication rows include PNG first-page previews in `assets/papers/`. Small
 thumbnails load in the list; the full-resolution PNG loads when opened in the
@@ -39,8 +40,12 @@ The checks verify metadata, local links and anchors, SVG validity, and Markdown
 parity. Catalogue metadata is in `scripts/writing.json`; visible HTML topics
 are used directly when generating Markdown.
 
-Cover art is original deterministic Canvas illustration. Its source is
-`scripts/paint-covers.cjs`; regenerating it requires Node and `@napi-rs/canvas`.
+Run `node scripts/draw-thumbnails.cjs` with `@napi-rs/canvas` (tested with
+0.1.100) to regenerate the original illustrations in `assets/covers/prints/`.
+The homepage and Writing grid use 800 × 450 WebP files. Link previews use
+1600 × 900 JPEGs. Each filename follows the catalogue’s `cover` field unless
+`thumbnail` specifies a separate illustration. The original series is in
+`scripts/paint-covers.cjs`.
 Scientific figures and benchmark images are preserved separately from covers.
 
 `blog/intelligence-between-things.html` uses the long-form essay layout in
