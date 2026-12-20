@@ -40,7 +40,7 @@ New section, lowercase heading `me`, one or two short prose paragraphs. Content 
 New section, lowercase heading `writing`, one short intro line, then the 2 most recent posts pulled from `blog.html`'s list (currently: "cheeger: Differentiable Spectral Embedding for Dense Semantic Segmentation" and "engram: Building a Redis-Wire Vector Memory Engine in Rust from Scratch", both dated 2026-06-16), shown as title (linked) + date, no view-count (not tracked on this site). A `view all →` link to `blog.html` below the two entries.
 
 ### reach
-New section, lowercase heading `reach`, single line: `connect on X · GitHub · LinkedIn — or email at priyamghosh9753@gmail.com`, all inline underlined links (X → x.com/PriGoistic, GitHub → github.com/prigoistic, LinkedIn → linkedin.com/in/prigoistic, email → mailto: link). This is the **only** place these four contact links appear on the page.
+New section, lowercase heading `reach`, single line: `connect on X · GitHub · LinkedIn`, all inline underlined links (X → x.com/PriGoistic, GitHub → github.com/prigoistic, LinkedIn → linkedin.com/in/prigoistic, email → mailto: link). This is the **only** place these four contact links appear on the page.
 
 ### Footer
 Reduced to `© 2026 Priyam` only — no link row (removes the duplicate contact links).
@@ -90,7 +90,7 @@ view all →
 ──────────────────────────────────────
 
 reach
-connect on X · GitHub · LinkedIn — or email at priyamghosh9753@gmail.com
+connect on X · GitHub · LinkedIn
 
 © 2026 Priyam
 ```

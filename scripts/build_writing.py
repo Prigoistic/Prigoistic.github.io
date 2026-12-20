@@ -197,7 +197,7 @@ def main():
         md = str(Path(item['path']).with_suffix('.md'))
         catalogue += f'- [{item["title"]}]({item["canonical"]}) — [Markdown](https://prigoistic.me/{md})\n'
     (ROOT/'blog.md').write_text(catalogue)
-    urls = ['https://prigoistic.me/', *['https://prigoistic.me/'+p for p in ['projects.html','experience.html','research.html','blog.html','contact.html','resume/']], *[i['canonical'] for i in items]]
+    urls = ['https://prigoistic.me/', *['https://prigoistic.me/'+p for p in ['projects.html','experience.html','research.html','blog.html','contact.html']], *[i['canonical'] for i in items]]
     root = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for url in urls:
         ET.SubElement(ET.SubElement(root, 'url'), 'loc').text = url

@@ -19,7 +19,7 @@
   - X: `https://x.com/prigoistic` (link text: `X`)
   - GitHub: `https://github.com/prigoistic` (link text: `GitHub`)
   - LinkedIn: `https://linkedin.com/in/prigoistic` (link text: `LinkedIn`)
-  - Email: `mailto:priyamghosh9753@gmail.com` (link text: `priyamghosh9753@gmail.com`)
+  - Email: `mailto:[personal email removed]` (link text: `[personal email removed]`)
 - Spec doc: `docs/superpowers/specs/2026-07-19-home-page-redesign-design.md` — re-read it if any task below seems ambiguous.
 
 ---
@@ -108,7 +108,7 @@ Find:
 
   <div class="header-by">by Priyam Ghosh</div>
   <div class="header-links">
-    <a href="https://linkedin.com/in/prigoistic" target="_blank" rel="noopener">LinkedIn</a><span class="sep">·</span><a href="https://x.com/PriGoistic" target="_blank" rel="noopener">X</a><span class="sep">·</span><a href="https://github.com/prigoistic" target="_blank" rel="noopener">GitHub</a><span class="sep">·</span><a href="mailto:priyamghosh9753@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/prigoistic" target="_blank" rel="noopener">LinkedIn</a><span class="sep">·</span><a href="https://x.com/PriGoistic" target="_blank" rel="noopener">X</a><span class="sep">·</span><a href="https://github.com/prigoistic" target="_blank" rel="noopener">GitHub</a><span class="sep">·</span>
   </div>
 ```
 
@@ -608,7 +608,7 @@ Find:
   <div class="footer">
     <div>&copy; 2026 Priyam</div>
     <div class="footer-links">
-      <a href="https://linkedin.com/in/prigoistic" target="_blank" rel="noopener">LinkedIn</a><span class="sep">·</span><a href="https://x.com/prigoistic" target="_blank" rel="noopener">X</a><span class="sep">·</span><a href="https://github.com/prigoistic" target="_blank" rel="noopener">GitHub</a><span class="sep">·</span><a href="mailto:priyamghosh9753@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/prigoistic" target="_blank" rel="noopener">LinkedIn</a><span class="sep">·</span><a href="https://x.com/prigoistic" target="_blank" rel="noopener">X</a><span class="sep">·</span><a href="https://github.com/prigoistic" target="_blank" rel="noopener">GitHub</a><span class="sep">·</span>
     </div>
   </div>
 ```
@@ -619,7 +619,7 @@ Replace with:
   <div class="home-section-heading">reach</div>
 
   <div class="mission reach-line">
-    connect on <a href="https://x.com/prigoistic" target="_blank" rel="noopener">X</a> · <a href="https://github.com/prigoistic" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/prigoistic" target="_blank" rel="noopener">LinkedIn</a> — or email at <a href="mailto:priyamghosh9753@gmail.com">priyamghosh9753@gmail.com</a>
+    connect on <a href="https://x.com/prigoistic" target="_blank" rel="noopener">X</a> · <a href="https://github.com/prigoistic" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/prigoistic" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 
   <!-- ═══════════ FOOTER ═══════════ -->
@@ -629,7 +629,7 @@ Replace with:
 
 - [ ] **Step 3: Verify contact links appear exactly once each on the page**
 
-Run: `grep -c 'x.com/prigoistic\|github.com/prigoistic\|linkedin.com/in/prigoistic\|mailto:priyamghosh9753@gmail.com' index.html`
+Run: `grep -c 'x.com/prigoistic\|github.com/prigoistic\|linkedin.com/in/prigoistic\|mailto:[personal email removed]' index.html`
 Expected: `4` (one line per link, one match per line)
 
 - [ ] **Step 4: Verify the old footer-links markup is gone from `index.html`**

@@ -6,8 +6,7 @@ Built with plain HTML/CSS. Deployed via GitHub Pages.
 
 All pages share the navigation, themes, typography and compact wide layout in
 `assets/reading.css`, `assets/site.css` and `assets/reading.js`. The site layer
-also styles project entries, experience timelines, contact rows and the resume
-viewer. `assets/research.css` provides publication-specific structure.
+also styles project entries, experience timelines, and contact rows. `assets/research.css` provides publication-specific structure.
 
 Publication rows include PNG first-page previews in `assets/papers/`. Small
 thumbnails load in the list; the full-resolution PNG loads when opened in the
