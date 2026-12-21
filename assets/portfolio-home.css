@@ -33,7 +33,7 @@ p + p { margin-top: 1.15em; }
   mix-blend-mode: multiply;
 }
 [data-theme=dark] .name img { filter: invert(1); mix-blend-mode: screen; }
-@media (min-width: 440px) { .intro mark { white-space: nowrap; } }
+@media (min-width: 681px) { .intro mark { white-space: nowrap; } }
 h2 { position: relative; margin: 64px 0 22px; }
 small { font: inherit; position: absolute; right: 104%; }
 .row {
@@ -62,6 +62,28 @@ small { font: inherit; position: absolute; right: 104%; }
   small { position: static; margin-right: .6em; }
   h2 { margin: 44px 0 18px; }
 }
-@media (max-width: 374px) {
-  .intro { font-size: 19px; }
+.mobile-print { display: none; }
+@media (max-width: 680px) {
+  .has-print .sheet { margin-top: 18px; }
+  .has-print .mobile-print {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2.85;
+    padding: 0;
+    margin: 0 0 24px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .has-print .mobile-print:disabled { cursor: default; }
+  .mobile-print canvas { display: block; width: 100%; height: 100%; aspect-ratio: 2.85; }
+  [data-theme=dark] .mobile-print canvas { filter: invert(1) hue-rotate(180deg); }
+  .intro { font-size: clamp(18px, 4.9vw, 21px); line-height: 1.4; }
+  .intro mark:last-child { white-space: nowrap; }
+  .intro + p { font-size: 15px; }
+  .intro + p br { display: none; }
+  .intro + p .previous { display: block; margin-bottom: .65em; }
+  .intro + p a[href^="mailto"] { white-space: nowrap; }
+  h2 small { color: var(--muted); font-size: .8em; }
+  .row { grid-template-columns: minmax(0,1fr) auto; padding: 14px 0; }
 }

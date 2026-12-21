@@ -58,8 +58,13 @@ figcaption { margin-top: .75em; font-size: .82em; color: var(--muted); }
   letter-spacing: -.03em;
 }
 .project .project-links a::after, .publication-paper::after { content: " ↗"; }
-.exp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1em; }
-.exp-logo { width: 2.6em; height: 2.6em; object-fit: contain; }
+.exp-header { display: flex; align-items: center; gap: .7em; margin-bottom: .65em; }
+.exp-header .exp-role { margin: 0; }
+.exp-header + .exp-org { text-wrap: balance; }
+.exp-logo { flex: none; width: 2.6em; height: 2.6em; object-fit: contain; }
+.mpg-seal { clip-path: circle(50%); }
+.sheet .exp-role a { text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 1px; }
+.sheet .exp-role a:hover { text-decoration-thickness: 2px; }
 .exp-period { font-size: .91em; color: var(--muted); margin-top: .25em; }
 .exp-details { margin-top: 1em; }
 .list-item { position: relative; padding-left: 1.25em; margin: .6em 0; }
@@ -89,8 +94,15 @@ figcaption { margin-top: .75em; font-size: .82em; color: var(--muted); }
 @media (max-width: 680px) {
   main h2::before { position: static; margin-right: .6em; }
   .row, .project-meta { grid-template-columns: 1fr; gap: .1em; }
-  .exp-logo { width: 2em; height: 2em; }
+  .exp-logo { width: 2.25em; height: 2.25em; }
 }
 @media (max-width: 540px) {
   .post-grid { grid-template-columns: 1fr; gap: 2em; }
+}
+@media (max-width: 680px) {
+  .sheet main { line-height: 1.55; }
+  .page-desc { font-size: 17px; line-height: 1.45; }
+  main h2::before { color: var(--muted); font-size: .8em; }
+  .project-links a, .publication-links a, .publication-links button { padding-block: 12px; }
+  .post-grid { margin-top: 1.75em; }
 }

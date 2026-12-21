@@ -137,15 +137,48 @@ body::after {
   .sheet { margin-top: 36px; }
   .colophon { gap: 12px; font-size: 14px; margin-top: 56px; }
 }
+.menu-toggle { display: none; }
 @media (max-width: 680px) {
-  .sheet { padding-left: 14%; }
-  .margin-print { width: 10%; }
-  .colophon a:last-child { margin-left: 0; }
+  .sheet { padding-left: 0; margin-top: 32px; }
+  .margin-print { display: none; }
+  body:not(.reading-site) { padding-top: 16px; font-size: 16px; line-height: 1.55; }
+  .masthead {
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 clamp(12px, 3.5vw, 22px);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px;
+  }
+  .byline img { display: none; }
+  .masthead .menu-toggle {
+    display: block;
+    font: bold 17px var(--sans);
+    letter-spacing: -.03em;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    min-height: 44px;
+    min-width: 3.6em;
+    text-align: right;
+    cursor: pointer;
+  }
+  .menu-toggle[aria-expanded=false] ~ * { display: none; }
+  .menu-toggle + nav { display: grid; font-size: 20px; margin-top: 14px; }
+  .menu-toggle + nav > a:first-child { display: block; margin: 0; }
+  .menu-toggle ~ a, .menu-toggle + nav a {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 11px 0;
+  }
+  .masthead .menu-toggle ~ * [aria-current],
+  .masthead .menu-toggle ~ [aria-current] { background: none; text-decoration: underline; }
+  .colophon { gap: 4px 16px; margin-top: 42px; }
+  .colophon a, .colophon button { display: inline-flex; align-items: center; min-height: 44px; }
 }
 @media (max-width: 374px) {
-  .byline img { width: 42px; top: 1px; left: 56%; }
   .masthead nav { font-size: 14px; }
-  body:not(.reading-site) { font-size: 16px; }
+  .colophon { column-gap: 10px; }
 }
 
 .print-frame { display: block; position: relative; }

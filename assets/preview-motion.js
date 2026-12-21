@@ -37,10 +37,7 @@ for (const image of document.querySelectorAll('.stories img, .post-card img')) {
   const draw = illustrations.get(image.src.split('/').pop().split('.')[0]);
   if (!draw) continue;
   const link = image.closest('a');
-  const wrapper = document.createElement('span');
-  wrapper.className = 'print-frame';
-  image.replaceWith(wrapper);
-  wrapper.append(image);
+  const wrapper = image.parentElement;
   link.addEventListener('pointerenter', event => {
     if (event.pointerType !== 'touch') play(wrapper,draw);
   });

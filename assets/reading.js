@@ -39,3 +39,31 @@
     toc.addEventListener('click', e => {const a=e.target.closest('a');if(!a)return;const target=document.getElementById(a.hash.slice(1));if(target?.closest('#breakdowns-page')){e.preventDefault();history.pushState({},'',a.hash);target.scrollIntoView();}});
   }
 })();
+
+// Keep all links visible if scripts are disabled.
+(() => {
+  const header = document.querySelector('.masthead');
+  if (!header) return;
+  const nav = header.querySelector('nav');
+  const contact = header.querySelector(':scope > a');
+  const menu = document.createElement('button');
+  menu.type = 'button';
+  menu.className = 'menu-toggle';
+  nav.id = 'navigation';
+  contact.id = 'contact-link';
+  menu.setAttribute('aria-controls', 'navigation contact-link');
+  function open(expanded) {
+    menu.setAttribute('aria-expanded', String(expanded));
+    menu.textContent = expanded ? 'Close −' : 'Menu +';
+  }
+  open(false);
+  header.insertBefore(menu, nav);
+  menu.addEventListener('click', () => open(menu.getAttribute('aria-expanded') !== 'true'));
+  header.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      open(false);
+      menu.focus();
+    }
+  });
+  matchMedia('(max-width: 680px)').addEventListener('change', () => open(false));
+})();
