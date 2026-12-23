@@ -12,7 +12,7 @@
       "hypergraphs",
       "sparse inference"
     ],
-    "canonical": "https://prigoistic.me/blog/intelligence-between-things.html",
+    "canonical": "https://prigoistic.xyz/blog/intelligence-between-things.html",
     "minutes": 45,
     "description": "An essay on distributed cognition, bioelectricity and memory, and a testable proposal for learning persistent relations and reasoning through sparse local activation."
   },
@@ -28,7 +28,7 @@
       "JEPA",
       "continual adaptation"
     ],
-    "canonical": "https://prigoistic.me/mapa/",
+    "canonical": "https://prigoistic.xyz/mapa/",
     "minutes": 113,
     "description": "MAPA proposes a memory hierarchy for world-model prediction: an episodic buffer, consolidated landmarks, and gated adaptation. This essay develops the biological motivation, architectural proposal, failure modes, and experiments needed to test it."
   },
@@ -44,7 +44,7 @@
       "differentiable eigensolvers",
       "PyTorch"
     ],
-    "canonical": "https://prigoistic.me/blog/cheeger.html",
+    "canonical": "https://prigoistic.xyz/blog/cheeger.html",
     "minutes": 19,
     "description": "Cheeger builds a differentiable spectral segmentation head that learns graph affinities and the response applied to Laplacian eigenvectors. The article explains the mathematical foundations, implementation, experiments, and current limitations."
   },
@@ -61,7 +61,7 @@
       "SIMD",
       "Redis protocol"
     ],
-    "canonical": "https://prigoistic.me/blog/engram.html",
+    "canonical": "https://prigoistic.xyz/blog/engram.html",
     "minutes": 7,
     "description": "Engram is a Redis-wire-compatible vector-memory engine written in Rust with libc as its only dependency. This article walks through its event loop, SIMD kernels, HNSW index, persistence, worker pool, benchmarks, and remaining limitations."
   },
@@ -77,7 +77,7 @@
       "norepinephrine",
       "associative memory"
     ],
-    "canonical": "https://prigoistic.me/blog/astrocytes-tripartite-synapse.html",
+    "canonical": "https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html",
     "minutes": 17,
     "description": "This essay examines research on astrocytic neuromodulation and the tripartite synapse, then connects it to associative memory and diffusion models. Its architectural interpretation is an argument developed from that research, rather than an experimentally validated AI system."
   },
@@ -94,7 +94,7 @@
       "polymorphism",
       "game design"
     ],
-    "canonical": "https://prigoistic.me/blog/oops-through-clash-royale.html",
+    "canonical": "https://prigoistic.xyz/blog/oops-through-clash-royale.html",
     "minutes": 9,
     "description": "Clash Royale provides concrete examples for inheritance, polymorphism, encapsulation, abstraction, and composition. Java examples show how these ideas fit together and why the diamond problem matters."
   },
@@ -110,7 +110,7 @@
       "dynamical systems",
       "memory"
     ],
-    "canonical": "https://prigoistic.me/blog/energy-landscapes-free-energy.html",
+    "canonical": "https://prigoistic.xyz/blog/energy-landscapes-free-energy.html",
     "minutes": 8,
     "description": "Energy-based models score configurations and seek low-energy states, offering a different perspective from sequential token prediction. This essay explores attractors, denoising, memory, and the author’s view of reasoning as convergence."
   },
@@ -126,7 +126,7 @@
       "diffusion",
       "memory dynamics"
     ],
-    "canonical": "https://prigoistic.me/blog/spectral-graph-theory-brain.html",
+    "canonical": "https://prigoistic.xyz/blog/spectral-graph-theory-brain.html",
     "minutes": 5,
     "description": "Graph Laplacians and diffusion provide a mathematical lens for studying relaxation and smoothing on networks. This essay connects that lens to memory dynamics, inhibition, and consolidation in the brain."
   },
@@ -143,7 +143,7 @@
       "memory hierarchy",
       "research proposal"
     ],
-    "canonical": "https://prigoistic.me/mapa/interview/",
+    "canonical": "https://prigoistic.xyz/mapa/interview/",
     "minutes": 31,
     "description": "A narrative guide to explaining MAPA in an interview or panel, including the motivation, proposed mechanisms, mathematical questions, and failure modes. It distinguishes established foundations from hypotheses and planned validation."
   }

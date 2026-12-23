@@ -4,7 +4,7 @@ A proposal for giving world models persistent memory, from the neuroscience of p
 
 Author: Priyam Ghosh
 Published: June 2026
-Canonical: https://prigoistic.me/mapa/
+Canonical: https://prigoistic.xyz/mapa/
 Keywords: world models, episodic memory, JEPA, continual adaptation
 
 > "The failure of current world models at long horizons is not the absence of capacity. It is the absence of a persistent memory hierarchy in the predictor."
@@ -31,7 +31,7 @@ Above that molecular gate sits a second one, systemic and slower. Throughout wak
 
 So the quiet hinge is actually two hinges stacked. The first is molecular: the astrocyte active, D-serine present, NMDA open, plasticity chemically permitted at a specific synapse. The second is systemic: adenosine high enough, slow-wave mode engaged, the hippocampus replaying rather than encoding. Both have to be aligned for a memory to cross from the hippocampus's scratchpad to the neocortex's permanent store. The content of an experience — how surprising it was, how often it recurred — is only half the question. The other half is whether the brain is currently in a state that permits consolidation at all.
 
-![Diagram](https://prigoistic.me/assets/diagrams/mapa/1.svg)
+![Diagram](https://prigoistic.xyz/assets/diagrams/mapa/1.svg)
 
 Diagram labels: Hippocampus Fast write · High fidelity Episode-specific · Short-lived Rapid encoding of surprise evidence Consolidation Gate Fires when evidence is stable, novel, and geometrically coherent Suppresses noise-driven updates writes to Neocortex Slow consolidation Compressed · Permanent Cross-episode abstract patterns New experiences encode fast. The gate decides when accumulated evidence justifies a slow, permanent update.
 
@@ -132,7 +132,7 @@ HWM splits the problem across two levels. A **high-level planner** thinks in coa
 
 And it works. On Push-T, HWM lands 61 to 70% task success where flat models manage 17%. On hard robotic arm control it reaches 70% zero-shot against a flat baseline stuck near zero. It even runs cheaper, about 3× less compute, because it can stop at a coarse level whenever fine detail is not needed. The interesting question is why dividing the horizon helps this much, and the answer goes straight back to the compounding problem from the last section.
 
-![Diagram](https://prigoistic.me/assets/diagrams/mapa/2.svg)
+![Diagram](https://prigoistic.xyz/assets/diagrams/mapa/2.svg)
 
 Diagram labels: High-Level Planner (slow, abstract) Subgoal sequence: g₁ → g₂ → g₃  ·  Action Encoder compresses primitive actions into Latent Macro-Actions Operates on coarse representations across many timesteps g₁ g₂ g₃ Low-level Predictor f_θ · frame-level dynamics z₁ … z_k Low-level Predictor f_θ · frame-level dynamics z_k … z_2k Low-level Predictor f_θ · frame-level dynamics z_2k … z_3k error bounded per interval error bounded per interval error bounded per interval Subgoal boundaries act as re-anchor points · high-level plan persists across low-level noise Error per interval: L_f^(N/K) vs free rollout: L_f^N where L_f = 1+λ is the predictor Lipschitz constant
 
@@ -194,7 +194,7 @@ We call it **MAPA**, the Memory-Augmented Predictive Architecture. It is not a n
 
 It comes apart into seven components, and the seams are deliberate. Each one answers a specific failure mode from Section 4, which means each one can be removed on its own to see what breaks. That ablation table is not an afterthought; it is one of the central results the whole project is built to produce. Here is the system whole, then we will walk it piece by piece.
 
-![Diagram](https://prigoistic.me/assets/diagrams/mapa/3.svg)
+![Diagram](https://prigoistic.xyz/assets/diagrams/mapa/3.svg)
 
 Diagram labels: EVERY STEP WHEN PREDICTION ERROR EXCEEDS THRESHOLD WHEN GATE FIRES — RARE s_t Observation raw frame every timestep Encoder φ Frozen — never updated s_t → z_t ∈ ℝ¹⁹² abstract representation SIGReg-trained, metric-preserving z_t and ε_t z_t = φ(s_t) ε_t = ‖ẑ_t − z_t‖² ẑ_t: predicted at t−1 z_t: actual right now Predictor f_θ + LoRA Δθ inputs: z_t + nearest landmark output: ẑ_{t+1} (stored for next step) LoRA adapter Δθ is updated when gate fires runs every step · uses landmark from C7 ε_t if above threshold C2 Threshold τ(t) = μ_W + 2σ_W 100-step rolling window ε_t > τ → write to buffer ε_t ≤ τ → discard adapts as predictor improves C3 Episodic Buffer 2048 entries · ~7.5MB (z_t, a_t, z_{t+1}, ε_t, ep_id) surprise-weighted LRU eviction fast buffer — hippocampus analogue C4 Online K-Means groups z_t by cosine similarity tight cluster → real change scattered → noise EMA centroids track slow drift β=0.95 · ~20 step memory per centroid check gate criteria C5 Consolidation Gate — all three must hold ① support(k) ≥ N_min · enough observations in this cluster, not a one-off fluke ② tightness(k) ≤ σ²_max · cluster is geometrically tight = real change, not scattered noise ③ novelty(k) ≥ δ_novel · centroid is far from existing landmarks = genuinely new gate fires C6 LoRA Update 32 entries · 20 Adam steps · lr=1e-4 nudges predictor to new scene dynamics C7 Landmark Set 192-dim centroid · permanent · kilobytes retrieved every step → anchors predictor retrieved every step
 
@@ -272,7 +272,7 @@ The geometric term forces distances in latent space to track distances in the re
 
 The predictor is trained to look several steps ahead at once, \(k \in \{1, 2, 4, 8, 16\}\), not just one step like vanilla JEPA. Two things follow, and both feed back into the memory system. First, a predictor that is decent at long horizons has a lower baseline error, which gives the adaptive threshold a quieter background to pick surprises out of. Second, training across timescales forces representations that mean something at every scale, coarse enough for the long view, fine enough for the next frame. That is exactly the split the memory relies on: the buffer works the fine grain, the landmarks hold the coarse.
 
-![Diagram](https://prigoistic.me/assets/diagrams/mapa/4.svg)
+![Diagram](https://prigoistic.xyz/assets/diagrams/mapa/4.svg)
 
 Diagram labels: Multi-episode unlabeled video observation stream Stage 1 · SIGReg Encoder Pre-training L = L_InfoNCE + λ_geo · L_geo  ·  metric-preserving latent space No EMA target network · halves trainable params · bounds encoder Lipschitz constant Stage 2 · LeJEPA Predictor Pre-training Multi-step targets k ∈ {1,2,4,8,16}  ·  L_JEPA = ||f_θ(z_t,k) − sg[φ(s_{t+k})]||² Representations meaningful at multiple timescales · aligns with MAPA fast/slow memory split Frozen φ + initialized f_θ → MAPA runtime
 
@@ -417,7 +417,7 @@ Every design decision, justified from first principles
 
 Fourteen questions that go below the surface of the MAPA architecture. Each answer traces the reasoning from first principles, compares alternatives, states the mathematical grounding, and names where the claim could fail. These are not summaries of the main piece — they are the working that justifies it.
 
-[01How is \(z_t\) produced, and where does \(\hat{z}_t\) come from?](https://prigoistic.me/mapa/#bd-1) [02What is the landmark set actually doing — and how is it different from HWM subgoals?](https://prigoistic.me/mapa/#bd-2) [03How are \(z_t\) and \(\hat{z}_t\) compared — the math, the justification, and what SIGReg actually does](https://prigoistic.me/mapa/#bd-3) [04The adaptive threshold — mechanism, cold start, adaptivity, and validation](https://prigoistic.me/mapa/#bd-4) [05The episodic buffer — write mechanism, storage format, and cross-episode communication](https://prigoistic.me/mapa/#bd-5) [06Online streaming K-means — why K-means, why not better alternatives, the geometry, and the math](https://prigoistic.me/mapa/#bd-6) [07The consolidation gate — where the three criteria come from, their real-world validity](https://prigoistic.me/mapa/#bd-7) [08LoRA adapters — why LoRA and not EWC, GEM, replay, or other continual learning methods](https://prigoistic.me/mapa/#bd-8) [09The permanent landmark set — storage format, real implementation, and cross-episode persistence](https://prigoistic.me/mapa/#bd-9) [10Metrics and evaluation — JEPA benchmarks, MAPA-specific metrics, and why each one](https://prigoistic.me/mapa/#bd-10) [11The 6-month plan — reality-based, month by month](https://prigoistic.me/mapa/#bd-11) [12Why does LeWM use a plain ViT encoder and not a SIGReg-based one like LeJEPA?](https://prigoistic.me/mapa/#bd-12) [13Future optimizations — what changes after the 6-month baseline](https://prigoistic.me/mapa/#bd-13) [14Claims, sources, and mathematical grounding — what is proven, what is precedent, and what is hypothesis](https://prigoistic.me/mapa/#bd-14) [—Glossary](https://prigoistic.me/mapa/#glossary)
+[01How is \(z_t\) produced, and where does \(\hat{z}_t\) come from?](https://prigoistic.xyz/mapa/#bd-1) [02What is the landmark set actually doing — and how is it different from HWM subgoals?](https://prigoistic.xyz/mapa/#bd-2) [03How are \(z_t\) and \(\hat{z}_t\) compared — the math, the justification, and what SIGReg actually does](https://prigoistic.xyz/mapa/#bd-3) [04The adaptive threshold — mechanism, cold start, adaptivity, and validation](https://prigoistic.xyz/mapa/#bd-4) [05The episodic buffer — write mechanism, storage format, and cross-episode communication](https://prigoistic.xyz/mapa/#bd-5) [06Online streaming K-means — why K-means, why not better alternatives, the geometry, and the math](https://prigoistic.xyz/mapa/#bd-6) [07The consolidation gate — where the three criteria come from, their real-world validity](https://prigoistic.xyz/mapa/#bd-7) [08LoRA adapters — why LoRA and not EWC, GEM, replay, or other continual learning methods](https://prigoistic.xyz/mapa/#bd-8) [09The permanent landmark set — storage format, real implementation, and cross-episode persistence](https://prigoistic.xyz/mapa/#bd-9) [10Metrics and evaluation — JEPA benchmarks, MAPA-specific metrics, and why each one](https://prigoistic.xyz/mapa/#bd-10) [11The 6-month plan — reality-based, month by month](https://prigoistic.xyz/mapa/#bd-11) [12Why does LeWM use a plain ViT encoder and not a SIGReg-based one like LeJEPA?](https://prigoistic.xyz/mapa/#bd-12) [13Future optimizations — what changes after the 6-month baseline](https://prigoistic.xyz/mapa/#bd-13) [14Claims, sources, and mathematical grounding — what is proven, what is precedent, and what is hypothesis](https://prigoistic.xyz/mapa/#bd-14) [—Glossary](https://prigoistic.xyz/mapa/#glossary)
 
 ---
 
@@ -1077,7 +1077,7 @@ An encoder — a neural network — maps each raw input to a compact vector in �
 
 Representations are also *abstractions*. The 192 numbers in MAPA's latent code do not store pixel values or positions. They encode learned structure — object-like regions, motion patterns, scene layout — distilled into an address in a space where meaning and distance are the same thing.
 
-![Diagram](https://prigoistic.me/assets/diagrams/mapa/5.svg)
+![Diagram](https://prigoistic.xyz/assets/diagrams/mapa/5.svg)
 
 Diagram labels: frame A₁ kitchen · angle 1 frame A₂ kitchen · angle 2 frame B₁ car park · noon Encoder φ s ↦ z ∈ ℝ¹⁹² LATENT SPACE  ℝ¹⁹² A₁ A₂ same place, different view → close together B₁ different scene → far apart large distance
 
@@ -1105,7 +1105,7 @@ In JEPA the target side of the prediction loss is stopped:
 
 The predictor f_θ receives gradients and trains to chase the target representation. The encoder on the right side produces the target but is completely invisible to this loss — it cannot drift to make the target easier to reach. Collapse is blocked: there is no gradient path that rewards sending everything to one point without the predictor having genuinely solved the prediction problem.
 
-![Diagram](https://prigoistic.me/assets/diagrams/mapa/6.svg)
+![Diagram](https://prigoistic.xyz/assets/diagrams/mapa/6.svg)
 
 Diagram labels: FORWARD PASS s_t Encoder φ 🔒 FROZEN z_t Predictor f_θ trainable ẑ_{t+1} Loss ‖ẑ − sg[z]‖² s_{t+1} Encoder φ 🔒 FROZEN sg[ · ] stop gradient z_{t+1} BACKWARD PASS  (gradients) ∇ flows through predictor ✕ gradient stops at sg[ · ] — and frozen encoder sees nothing
 
@@ -1131,7 +1131,7 @@ With m ≈ 0.996–0.999 the target network moves roughly 0.4% toward the online
 
 The cost is real: double the encoder's parameter count and forward-pass memory, plus a sensitive momentum hyperparameter. LeWorldModel — and therefore MAPA — replaces this entirely with SIGReg, a geometric regularization loss that prevents collapse structurally by constraining the encoder's latent space to preserve real-world distances. A space that preserves distances cannot collapse. No shadow network needed.
 
-![Diagram](https://prigoistic.me/assets/diagrams/mapa/7.svg)
+![Diagram](https://prigoistic.xyz/assets/diagrams/mapa/7.svg)
 
 Diagram labels: Online Encoder θ_online · updated every step by ∇ Target Encoder θ_target · no gradient ever EMA update each step θ_t ← m·θ_t + (1–m)·θ_online ∇ gradient ✕ no gradient Loss predictor vs. target encoder slow ghost of the online network — stable targets, smooth loss
 
@@ -1149,7 +1149,7 @@ Train only W and b on a labeled dataset. A linear layer cannot manufacture infor
 
 High linear probe accuracy is the benchmark for self-supervised representation quality. It means the latent space has the *linear separability property*: geometric structure in the space directly reflects semantic structure in the world. That is the same property MAPA's cosine similarity and tightness criterion depend on.
 
-![Diagram](https://prigoistic.me/assets/diagrams/mapa/8.svg)
+![Diagram](https://prigoistic.xyz/assets/diagrams/mapa/8.svg)
 
 Diagram labels: Input x (image/video) Encoder φ 🔒 FROZEN requires_grad = False z 192-dim Linear  W only this layer trains ŷ ∇ gradient flows through linear W only ✕ frozen encoder sees no gradient at all
 
@@ -1165,7 +1165,7 @@ Because positives are different-looking versions of the same underlying input, t
 
 z_i and z_j are the two views of the same input (the positive pair). The sum runs over all N samples — the other N−1 are negatives. The loss is minimised when the positive pair's similarity is high relative to all negatives. Temperature τ controls sharpness: lower τ forces harder separation between positives and negatives.
 
-![Diagram](https://prigoistic.me/assets/diagrams/mapa/9.svg)
+![Diagram](https://prigoistic.xyz/assets/diagrams/mapa/9.svg)
 
 Diagram labels: input x (same image) aug 1 aug 2 Encoder φ shared weights Encoder φ shared weights z_i z_j positive pair — pulled together z_k negative z_k negative pushed apart pushed apart
 
@@ -1185,7 +1185,7 @@ The effective weight at inference is W + BA. Base weights never change. With d =
 
 Because W is untouched, it is recoverable at any point: discard B and A and the original model is exactly intact. The adaptation is isolated, inspectable, and fully reversible.
 
-![Diagram](https://prigoistic.me/assets/diagrams/mapa/10.svg)
+![Diagram](https://prigoistic.xyz/assets/diagrams/mapa/10.svg)
 
 Diagram labels: W d × d matrix (192 × 192) 🔒 FROZEN never updated + B  (d × r) d×r × A  (r × d) r × d ΔW = BA · rank r=8 3,072 params per layer · LEARNED = W + BA effective weight at inference base knowledge + new dynamics drop BA → original W recovered
 

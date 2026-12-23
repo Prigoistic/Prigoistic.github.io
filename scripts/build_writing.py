@@ -88,7 +88,7 @@ class Markdown:
             destination.write_text('\n'.join(line.rstrip() for line in source.splitlines()) + '\n')
             labels = ' '.join(x.text().strip() for x in n.find(lambda x: x.tag in {'text', 'title', 'desc'}))
             label = attrs.get('aria-label') or 'Diagram'
-            return f'\n\n![{label}]({urljoin("https://prigoistic.me/", str(destination.relative_to(ROOT)))})\n\n' + (f'Diagram labels: {labels}\n\n' if labels else '')
+            return f'\n\n![{label}]({urljoin("https://prigoistic.xyz/", str(destination.relative_to(ROOT)))})\n\n' + (f'Diagram labels: {labels}\n\n' if labels else '')
         if tag == 'pre':
             code = next(n.find(lambda x: x.tag == 'code'), n)
             language = 'mermaid' if 'mermaid' in classes else ('java' if 'oops' in self.item['path'] else '')
@@ -195,9 +195,9 @@ def main():
     catalogue = '# Blogs — Priyam Ghosh\n\nEssays on memory, neuroscience, mathematics, and building software.\n\n'
     for item in items:
         md = str(Path(item['path']).with_suffix('.md'))
-        catalogue += f'- [{item["title"]}]({item["canonical"]}) — [Markdown](https://prigoistic.me/{md})\n'
+        catalogue += f'- [{item["title"]}]({item["canonical"]}) — [Markdown](https://prigoistic.xyz/{md})\n'
     (ROOT/'blog.md').write_text(catalogue)
-    urls = ['https://prigoistic.me/', *['https://prigoistic.me/'+p for p in ['projects.html','experience.html','research.html','blog.html','contact.html']], *[i['canonical'] for i in items]]
+    urls = ['https://prigoistic.xyz/', *['https://prigoistic.xyz/'+p for p in ['projects.html','experience.html','research.html','blog.html','contact.html']], *[i['canonical'] for i in items]]
     root = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for url in urls:
         ET.SubElement(ET.SubElement(root, 'url'), 'loc').text = url

@@ -4,13 +4,13 @@ An associative vector-memory engine, handwritten in Rust from poll() up — even
 
 Author: Priyam Ghosh
 Published: June 16, 2026
-Canonical: https://prigoistic.me/blog/engram.html
+Canonical: https://prigoistic.xyz/blog/engram.html
 Keywords: Rust, vector search, HNSW, SIMD, Redis protocol
 
 redis remembers keys.
 engram remembers meaning.
 
-[view source →](https://github.com/Prigoistic/engram) [read the design](https://prigoistic.me/blog/engram.html#architecture)
+[view source →](https://github.com/Prigoistic/engram) [read the design](https://prigoistic.xyz/blog/engram.html#architecture)
 
 **~5.3k** lines of rust
 
@@ -103,7 +103,7 @@ neon
 
 Exact nearest-neighbour search is a linear scan — fine as a correctness oracle, too slow at scale. The approximate index is a from-scratch **Hierarchical Navigable Small World** graph: a stack of layers where upper layers are sparse “express lanes” and the bottom holds everyone. A query greedily descends from the top entry point, then runs a breadth-bounded search at the base.
 
-![HNSW layered graph](https://prigoistic.me/assets/diagrams/engram/1.svg)
+![HNSW layered graph](https://prigoistic.xyz/assets/diagrams/engram/1.svg)
 
 Diagram labels: L2 entry L1 L0 k-nn result
 

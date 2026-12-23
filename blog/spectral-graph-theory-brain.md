@@ -4,7 +4,7 @@ A mathematical view of neural relaxation, inhibition, and memory consolidation t
 
 Author: Priyam Ghosh
 Published: February 15, 2026
-Canonical: https://prigoistic.me/blog/spectral-graph-theory-brain.html
+Canonical: https://prigoistic.xyz/blog/spectral-graph-theory-brain.html
 Keywords: spectral graph theory, graph Laplacian, diffusion, memory dynamics
 
 ## Ion channels and neural relaxation
@@ -19,7 +19,7 @@ At the heart of this system lies the fundamental unit of computation: **the neur
 
 Inside every neuron, tiny protein gates open and close.
 
-![Protein gates in neurons opening and closing](https://prigoistic.me/images/gates.jpeg)
+![Protein gates in neurons opening and closing](https://prigoistic.xyz/images/gates.jpeg)
 
 Protein gates regulate ion flow across the neural membrane — the fundamental mechanism behind neural signaling.
 
@@ -51,7 +51,7 @@ Not all neurons excite each other. Many release GABA, the brain's primary inhibi
 
 **Only the strongest pattern survives.**
 
-![Neural inhibition and lateral inhibition in the brain](https://prigoistic.me/images/inhibution.png)
+![Neural inhibition and lateral inhibition in the brain](https://prigoistic.xyz/images/inhibution.png)
 
 Inhibition acts as the brain's normalization mechanism — preventing runaway activation and enforcing balance across neural networks.
 
@@ -95,7 +95,7 @@ it describes how activation over nodes evolves over time.
 
 Here, M represents activation over the network. L encodes the graph structure. Gamma controls how strongly activity spreads.
 
-![Diffusion equation on graph — spectral graph theory](https://prigoistic.me/images/equ.png)
+![Diffusion equation on graph — spectral graph theory](https://prigoistic.xyz/images/equ.png)
 
 The diffusion equation on a graph — describing how activation spreads across cortical networks via the graph Laplacian.
 

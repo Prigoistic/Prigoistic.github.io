@@ -17,7 +17,7 @@ def check(condition, message):
 
 def local_path(url, source):
     parts = urlsplit(url)
-    if parts.scheme and (parts.scheme not in {'https', 'http'} or parts.netloc != 'prigoistic.me'):
+    if parts.scheme and (parts.scheme not in {'https', 'http'} or parts.netloc != 'prigoistic.xyz'):
         return None
     if not parts.path:
         return source
@@ -55,7 +55,7 @@ for item in items:
     schema = json.loads(data)
     check(schema['headline'] == item['title'], f'{source.name}: structured-data title mismatch')
     slug = prints[urlsplit(canonical).path]
-    preview = f'https://prigoistic.me/assets/covers/prints/{slug}.jpg'
+    preview = f'https://prigoistic.xyz/assets/covers/prints/{slug}.jpg'
     og = [n.attrs.get('content') for n in all_nodes if n.attrs.get('property') == 'og:image']
     check(og == [preview] and schema.get('image') == preview and local_path(preview, source).is_file(),
           f'{source}: incorrect or missing article preview')

@@ -4,7 +4,7 @@ A differentiable spectral embedding for dense semantic segmentation, built from 
 
 Author: Priyam Ghosh
 Published: June 16, 2026
-Canonical: https://prigoistic.me/blog/cheeger.html
+Canonical: https://prigoistic.xyz/blog/cheeger.html
 Keywords: spectral graph theory, semantic segmentation, differentiable eigensolvers, PyTorch
 
 ## 01 — our work — What we are building
@@ -15,7 +15,7 @@ Here is the idea in one line. Every spectral segmentation method before us appli
 
 So the contribution is not a new backbone or a bigger model. It is a different way of building the segmentation representation itself. Classical spectral clustering fixes the graph and reads off its eigenvectors. We let the network learn the graph, learn how to weight the spectrum, and learn it all against real labels. The sections below build up to why that matters, starting from the groundwork.
 
-![cheeger pipeline](https://prigoistic.me/assets/diagrams/cheeger/1.svg)
+![cheeger pipeline](https://prigoistic.xyz/assets/diagrams/cheeger/1.svg)
 
 Diagram labels: image H×W×3 U-Net features graph + Laplacian L_sym eigensolver bottom-k (U,λ) Lanczos response Φ = U·h_θ(λ) learned seg mask H×W×K the green, purple and orange blocks are learned and differentiable end to end
 
@@ -43,7 +43,7 @@ The second smallest eigenvalue \(\lambda_2\) has a name, the *algebraic connecti
 
 > This is the cleanest bridge between linear algebra and clustering. And it is where the project gets its name. Cheeger's inequality bounds the quality of the best possible cut, the Cheeger constant, by the Fiedler value \(\lambda_2\). Segmentation is cutting. The spectrum tells you where to cut.
 
-![Fiedler partition](https://prigoistic.me/assets/diagrams/cheeger/2.svg)
+![Fiedler partition](https://prigoistic.xyz/assets/diagrams/cheeger/2.svg)
 
 Diagram labels: Fiedler < 0 Fiedler > 0 weakest seam
 
@@ -89,7 +89,7 @@ Instead of guessing where noise starts, we read it from random matrix theory. Th
 
 The affinity is learned too. A metric on the feature channels and a learnable bandwidth let the network decide what makes two pixels similar, jointly with everything else. And a loss closes the loop, a Rayleigh quotient consistency term that rewards predictions which respect the graph, a smoothness prior without the cost of a separate refinement stage.
 
-![fixed versus learned spectral response](https://prigoistic.me/assets/diagrams/cheeger/3.svg)
+![fixed versus learned spectral response](https://prigoistic.xyz/assets/diagrams/cheeger/3.svg)
 
 Diagram labels: eigenvalue  λ  (low frequency → high) weight  h(λ) truncation  (hard cutoff) tempering  (fixed power) h_θ(λ)  learned MP noise edge
 
@@ -185,7 +185,7 @@ ref: Lanczos 1950 [8]
 
 **A training detail worth recording.** The consistency loss has to be warmed up. At the start of training the graph is nearly uniform, so a smooth prediction is indistinguishable from a uniform one, and the term pins the model to a blank answer. Introduced only after the features organize, it helps rather than hurts. A small detail with a real effect on convergence.
 
-![cheeger predictions and spectral internals](https://prigoistic.me/assets/figures/cheeger/cheeger_snapshot.png)
+![cheeger predictions and spectral internals](https://prigoistic.xyz/assets/figures/cheeger/cheeger_snapshot.png)
 
 A snapshot from the live training dashboard on a toy scene. Top, the input, the ground truth, and the two heads. Bottom, the internals of the spectral head, the learned response \(h_\theta(\lambda)\) which settled into a low pass shape on its own, the Laplacian spectrum, and the embedding with classes pulling apart along the Fiedler coordinate.
 
@@ -193,13 +193,13 @@ A snapshot from the live training dashboard on a toy scene. Top, the input, the 
 
 The system runs and the pieces have been exercised. Two results stand in for the rest. A controlled comparison of the two heads on a single scene, the kind of thing the live dashboard shows during training, and the scaling behaviour of the eigensolver, which decides whether any of this is usable at real resolution.
 
-![training curves, conv versus spectral head](https://prigoistic.me/assets/figures/cheeger/training_curves.png)
+![training curves, conv versus spectral head](https://prigoistic.xyz/assets/figures/cheeger/training_curves.png)
 
 Both heads trained to overfit one toy scene. The convolution reaches a perfect fit almost at once. The spectral head sits on a plateau, then breaks through.
 
 The two heads behave very differently, and the difference is informative. The convolution labels each pixel on its own, so it fits immediately. The spectral head has to earn its representation. At the start the graph is nearly uniform and the bottom eigenvectors carry no usable signal, so the loss barely moves. Once the backbone organizes its features the graph clusters, the bottom eigenvectors become informative, and the model breaks through. It has to build the structure before it can use it. This is also why the consistency loss is warmed up rather than switched on at step zero.
 
-![dense eigh versus sparse Lanczos scaling](https://prigoistic.me/assets/figures/cheeger/scale.png)
+![dense eigh versus sparse Lanczos scaling](https://prigoistic.xyz/assets/figures/cheeger/scale.png)
 
 Time to compute the bottom sixteen eigenpairs as the graph grows. Dense decomposition is cubic and runs out of memory past a few thousand nodes. Lanczos stays in the tens to hundreds of milliseconds to sixty five thousand nodes, matching the dense answer to machine precision.
 

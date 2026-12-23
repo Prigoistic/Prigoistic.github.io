@@ -1,4 +1,4 @@
-# prigoistic.me
+# prigoistic.xyz
 
 Personal portfolio — research, projects, and writing.
 
@@ -17,7 +17,7 @@ previews were rendered from public author PDFs with Poppler at 200 dpi; the
 IEEE paper uses the first-page screenshot supplied by the author. The former
 `design-preview.html` now redirects to the corresponding implemented page.
 
-**Live:** [prigoistic.me](https://prigoistic.me)
+**Live:** [prigoistic.xyz](https://prigoistic.xyz)
 
 Writing lives in one catalogue at `/blog.html`. Local articles, Cheeger, Engram,
 MAPA's essay and technical breakdowns, and the MAPA interview guide share
@@ -99,7 +99,7 @@ page without an HStore backend. Reset restores the original events; clearing the
 workspace only removes its pins. Agent mode includes the static example and
 caption instead of the interactive controls.
 
-GitHub Pages deploys these files from the root of `main` to `prigoistic.me`.
+GitHub Pages deploys these files from the root of `main` to `prigoistic.xyz`.
 Separately deployed GitHub project sites may still own the former `/cheeger/`
 and `/engram/` routes; changing those live deployments requires updating their
 hosting repositories. The portfolio catalogue uses its own `/blog/` routes.

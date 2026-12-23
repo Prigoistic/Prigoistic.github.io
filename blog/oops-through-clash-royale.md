@@ -4,7 +4,7 @@ Inheritance, polymorphism, encapsulation, and composition, explained through the
 
 Author: Priyam Ghosh
 Published: February 19, 2026
-Canonical: https://prigoistic.me/blog/oops-through-clash-royale.html
+Canonical: https://prigoistic.xyz/blog/oops-through-clash-royale.html
 Keywords: object-oriented programming, Java, inheritance, polymorphism, game design
 
 When I first read about the principles of Object Oriented Programming, it totally went over my head. I could not grasp what those principles intended to mean. But I used to play a lot of games back in the day, especially Clash of Clans and Clash Royale, and I feel RPG games are the best use case of OOP concepts.

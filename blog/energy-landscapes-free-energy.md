@@ -4,7 +4,7 @@ Exploring energy-based models, attractors, and memory through the geometry of sy
 
 Author: Priyam Ghosh
 Published: February 18, 2026
-Canonical: https://prigoistic.me/blog/energy-landscapes-free-energy.html
+Canonical: https://prigoistic.xyz/blog/energy-landscapes-free-energy.html
 Keywords: energy-based models, free energy, dynamical systems, memory
 
 I am a domain expert in this topic. Not bragging. This is just somewhere I have spent months sitting with equations, breaking them, rebuilding them, trying to formalize what we are actually building. And before going further, I want to keep this very honest.
@@ -35,7 +35,7 @@ $$
 
 This means they maximize likelihood over sequences. They approximate a distribution over token strings.
 
-![Autoregressive token prediction — sequential generation](https://prigoistic.me/images/autoreg.png)
+![Autoregressive token prediction — sequential generation](https://prigoistic.xyz/images/autoreg.png)
 
 Autoregressive models generate one token at a time, conditioning on all previous tokens — walking forward and burning the bridge behind.
 
@@ -61,7 +61,7 @@ $$
 
 You are not guessing the next token. You are searching for a state that minimizes tension in the system.
 
-![Energy based model — global configuration evaluation](https://prigoistic.me/images/energy.png)
+![Energy based model — global configuration evaluation](https://prigoistic.xyz/images/energy.png)
 
 Energy based models evaluate the entire configuration at once, scoring global coherence rather than predicting one token at a time.
 
@@ -73,7 +73,7 @@ Energy based models evaluate the entire configuration at once, scoring global co
 
 The best way to think about this is geometrically. Imagine every possible state of the system as a point in a high dimensional space. Now define an energy over that space. You get a landscape. Valleys are stable patterns. Hills are unstable configurations. Deep basins are strong attractors. Flat regions are ambiguity.
 
-![Energy landscape — valleys, hills, and attractors](https://prigoistic.me/images/landscape.png)
+![Energy landscape — valleys, hills, and attractors](https://prigoistic.xyz/images/landscape.png)
 
 The energy landscape — intelligence emerges when meaningful patterns become deep valleys and noise remains shallow and unstable.
 

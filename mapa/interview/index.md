@@ -4,7 +4,7 @@ A complete narrative guide for explaining MAPA in an interview or panel.
 
 Author: Priyam Ghosh
 Published: July 2026
-Canonical: https://prigoistic.me/mapa/interview/
+Canonical: https://prigoistic.xyz/mapa/interview/
 Keywords: MAPA, world models, memory hierarchy, research proposal
 
 A complete narrative guide for explaining MAPA in an interview or panel

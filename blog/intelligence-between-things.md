@@ -4,7 +4,7 @@ How do many locally operating units become part of something that can act as one
 
 Author: Priyam Ghosh
 Published: October 28, 2026
-Canonical: https://prigoistic.me/blog/intelligence-between-things.html
+Canonical: https://prigoistic.xyz/blog/intelligence-between-things.html
 Keywords: distributed cognition, bioelectricity, associative memory, hypergraphs, sparse inference
 
 ## Before the brain
@@ -27,13 +27,13 @@ Then, in **[2005, Taisaku Nogi and Michael Levin](https://www.sciencedirect.com/
 
 Normal regeneration
 
-[![A planarian trunk fragment, with its head and tail removed, regenerates a complete worm with one head and one tail.](https://prigoistic.me/assets/essays/intelligence-between-things/planarian-regeneration-normal.png)](https://prigoistic.me/assets/essays/intelligence-between-things/planarian-experiments-full.png)
+[![A planarian trunk fragment, with its head and tail removed, regenerates a complete worm with one head and one tail.](https://prigoistic.xyz/assets/essays/intelligence-between-things/planarian-regeneration-normal.png)](https://prigoistic.xyz/assets/essays/intelligence-between-things/planarian-experiments-full.png)
 
 Gap-junction communication blocked
 
-[![A trunk fragment treated with octanol, which blocks gap-junction communication, regenerates with a head at each end.](https://prigoistic.me/assets/essays/intelligence-between-things/planarian-regeneration-altered.png)](https://prigoistic.me/assets/essays/intelligence-between-things/planarian-experiments-full.png)
+[![A trunk fragment treated with octanol, which blocks gap-junction communication, regenerates with a head at each end.](https://prigoistic.xyz/assets/essays/intelligence-between-things/planarian-regeneration-altered.png)](https://prigoistic.xyz/assets/essays/intelligence-between-things/planarian-experiments-full.png)
 
-A fragment can rebuild a whole animal. Change the communication between its cells, and the anatomy it rebuilds can change too. Published schematics from panels A and D of [Figure 2, Lobo, Beane and Levin (2012)](https://doi.org/10.1371/journal.pcbi.1002481.g002), *PLOS Computational Biology*, [CC BY](https://journals.plos.org/ploscompbiol/s/licenses-and-copyright). [Open the complete figure ↗](https://prigoistic.me/assets/essays/intelligence-between-things/planarian-experiments-full.png).
+A fragment can rebuild a whole animal. Change the communication between its cells, and the anatomy it rebuilds can change too. Published schematics from panels A and D of [Figure 2, Lobo, Beane and Levin (2012)](https://doi.org/10.1371/journal.pcbi.1002481.g002), *PLOS Computational Biology*, [CC BY](https://journals.plos.org/ploscompbiol/s/licenses-and-copyright). [Open the complete figure ↗](https://prigoistic.xyz/assets/essays/intelligence-between-things/planarian-experiments-full.png).
 
 And one of the experiments that makes this even more interesting came in [**2012 at Tufts University**](https://pmc.ncbi.nlm.nih.gov/articles/PMC3243095/). The team was studying eye development in *Xenopus laevis* embryos and found that particular patterns of membrane voltage acted as instructive signals during development. When they artificially manipulated the membrane voltage of cells that normally had nothing to do with making an eye, they could trigger the formation of **ectopic eye tissue**, aka eye tissue growing in an area where an eye would not normally be present. Some of these eyes appeared far outside the normal location of the eye, including around the gut and tail. So the genome of those cells obviously already contained the machinery required to make an eye; what changed was the higher-level electrical state telling those cells which developmental programme to participate in.
 
@@ -59,7 +59,7 @@ Take **Conway's Game of Life**, for example. It is basically a grid of cells whe
 
 Local rules, shared behaviour
 
- ![A mixed field of live cells in Conway's Game of Life, each governed by the same neighbour rule.](https://prigoistic.me/assets/essays/intelligence-between-things/local-rules.svg?v=2)
+ ![A mixed field of live cells in Conway's Game of Life, each governed by the same neighbour rule.](https://prigoistic.xyz/assets/essays/intelligence-between-things/local-rules.svg?v=2)
 
 A cell is born with three live neighbours; a live cell survives with two or three. All other cells die or stay empty. Cells stay in place; births and deaths make the patterns appear to move. Cells outside this grid count as empty. This is a cellular automaton, not a simulation of tissue.
 
@@ -73,7 +73,7 @@ Michael Levin takes this even further through the idea of **basal cognition**. A
 
 We usually talk about neurons as if evolution invented them and only then intelligence began. This is a myth. One of my favourite books, which is also liked at MetaCognition, is *A Brief History of Intelligence* by Max Bennett. It shows how early animals such as nematodes already had abilities like steering and the basic recipes for survival. But cells had already been communicating electrically, maintaining internal states and coordinating behaviour across groups long before nervous systems appeared.
 
-![A large flock of starlings forms a dense, sweeping ribbon above silhouetted trees against a warm evening sky.](https://prigoistic.me/assets/essays/intelligence-between-things/starling-murmuration.jpg)
+![A large flock of starlings forms a dense, sweeping ribbon above silhouetted trees against a warm evening sky.](https://prigoistic.xyz/assets/essays/intelligence-between-things/starling-murmuration.jpg)
 
 The birds remain individuals; the moving outline belongs to the flock. A murmuration at Gretna, photographed by [Walter Baxter](https://www.geograph.org.uk/photo/2687912), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Starling_murmuration.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
 
@@ -91,13 +91,13 @@ Working memory is a pretty good example of this. For a long time, the prefrontal
 
 And in [2025, researchers at NYU](https://www.nature.com/articles/s41467-025-57882-8) actually perturbed the primary visual cortex, V1, using TMS while people were holding visual information in working memory. Disrupting the part of V1 corresponding to the remembered location made those memories less precise. The interesting thing here is that V1 is usually introduced as one of the earliest stages of visual perception. Yet interfering with it also interfered with something we would normally call memory. That starts making these clean divisions slightly harder to maintain. The part of the brain that helps you see something can also participate in keeping that thing available after it is gone. The prefrontal cortex can help maintain current goals, but the way it does that is already shaped by long-term learning and previous experience. Even the distinction between working memory and long-term memory starts becoming less clean once you look at how the systems actually interact.
 
-[![The study maps the stimulated region of visual cortex, then diagrams a task in which participants remember a dot’s location during a four-second delay. Magnetic pulses are delivered during that delay.](https://prigoistic.me/assets/essays/intelligence-between-things/visual-memory-experiment.png)](https://prigoistic.me/assets/essays/intelligence-between-things/visual-memory-experiment.png)
+[![The study maps the stimulated region of visual cortex, then diagrams a task in which participants remember a dot’s location during a four-second delay. Magnetic pulses are delivered during that delay.](https://prigoistic.xyz/assets/essays/intelligence-between-things/visual-memory-experiment.png)](https://prigoistic.xyz/assets/essays/intelligence-between-things/visual-memory-experiment.png)
 
-Follow panels E–F: a dot appears, disappears for four seconds, and the participant looks towards its remembered location. TMS targets visual cortex during the delay. [Figure 1, Dake and Curtis (2025)](https://www.nature.com/articles/s41467-025-57882-8/figures/1), *Nature Communications*, [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). [Open at full resolution ↗](https://prigoistic.me/assets/essays/intelligence-between-things/visual-memory-experiment.png).
+Follow panels E–F: a dot appears, disappears for four seconds, and the participant looks towards its remembered location. TMS targets visual cortex during the delay. [Figure 1, Dake and Curtis (2025)](https://www.nature.com/articles/s41467-025-57882-8/figures/1), *Nature Communications*, [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). [Open at full resolution ↗](https://prigoistic.xyz/assets/essays/intelligence-between-things/visual-memory-experiment.png).
 
 Long-term memory itself doesn't seem to solve the problem by simply putting every memory somewhere else. The [current engram picture](https://www.nature.com/articles/s41467-022-29384-4) suggests that a particular memory can involve sparse populations of cells spread across multiple connected brain regions rather than sitting inside one fixed location. And even these engrams [don't appear to be perfectly static](https://doi.org/10.1126/science.aam6808) if you look at the full picture.
 
-Memories can be updated, linked with other memories, forgotten, reactivated on the basis of relevance, and reorganised over time. Our work on [*The Dynamics of Memory*](https://ieeexplore.ieee.org/document/11677899) tries to give a mathematical structure to the different behaviours that power long-term memory. This is where we talk about attractor models, something I also discussed in a [previous blog on astrocytes](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#the-neuron-doctrine-and-the-century-of-incomplete-maps). The basic idea is that neural activity can have certain states towards which it naturally moves. You don't need to specify every detail of the final state. Think of it like gradient descent: give the network enough of a cue, and the interactions inside it can pull activity towards one of those stable patterns. Attractor models have been used to explain things like working memory, the integration of noisy information, and error correction in neural systems.
+Memories can be updated, linked with other memories, forgotten, reactivated on the basis of relevance, and reorganised over time. Our work on [*The Dynamics of Memory*](https://ieeexplore.ieee.org/document/11677899) tries to give a mathematical structure to the different behaviours that power long-term memory. This is where we talk about attractor models, something I also discussed in a [previous blog on astrocytes](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#the-neuron-doctrine-and-the-century-of-incomplete-maps). The basic idea is that neural activity can have certain states towards which it naturally moves. You don't need to specify every detail of the final state. Think of it like gradient descent: give the network enough of a cue, and the interactions inside it can pull activity towards one of those stable patterns. Attractor models have been used to explain things like working memory, the integration of noisy information, and error correction in neural systems.
 
 And even here the picture is not completely static. Recent work on working memory suggests that simple fixed attractors are sometimes not enough. Adding [activity-dependent plasticity](https://www.nature.com/articles/s44271-023-00027-8), where the landscape itself changes as the system operates, can better explain memory across different timescales.
 
@@ -125,7 +125,7 @@ I remember the cold nights of December in Bangalore when Krish (my other co-foun
 
 Well, bummer for you, it didn't. If you look at [Memora's code](https://github.com/venkat1701/memora-sdk-core), you will get the gist of it. Let me try to explain the issue with an example. Let's assume you have a dog. Now, a dog can appear in many different contexts, leading to thousands of other connections, and a tree data structure is not a good fit for all of them.
 
-![A single DOG concept connected to six different contexts, rather than copied into six branches of a tree.](https://prigoistic.me/assets/essays/intelligence-between-things/overlapping-contexts.svg)
+![A single DOG concept connected to six different contexts, rather than copied into six branches of a tree.](https://prigoistic.xyz/assets/essays/intelligence-between-things/overlapping-contexts.svg)
 
 One concept, several contexts. The useful structure is in the overlapping relationships, rather than a single assigned parent.
 
@@ -177,7 +177,7 @@ It doesn't need to call that class ANIMAL tho. In fact, initially it can simply 
 
 The same idea can also continue upwards. Repeated sequences create chunks, then classes, relationships and rules. If you take a bird's-eye view of this, it looks similar to how Game of Life works: a primitive kind of learning-system-like behaviour.
 
-![Recurring bytes become reusable chunks, contextual classes, then relations and rules.](https://prigoistic.me/assets/essays/intelligence-between-things/emergence-path.svg)
+![Recurring bytes become reusable chunks, contextual classes, then relations and rules.](https://prigoistic.xyz/assets/essays/intelligence-between-things/emergence-path.svg)
 
 A proposed learning path: recurring bytes become reusable chunks, contextual classes, relations and rules.
 
@@ -187,13 +187,13 @@ By now you can probably see why the tree became uncomfortable. The pattern corre
 
 Now suppose *Carol remembers Alice giving Bob the book.* The giving event has become the content of another relation. You can go a step further: *Dave believes Carol remembers Alice giving Bob the book.* You now need to preserve who believes what, whose memory it is, and which event is being remembered. Notice also that Dave's belief does not establish that Carol really remembers it. Nesting has to preserve the scope of a claim as well as its participants.
 
-[A giving event becomes a memory, then the content of a belief](https://prigoistic.me/assets/essays/intelligence-between-things/nested-events.mp4)
+[A giving event becomes a memory, then the content of a belief](https://prigoistic.xyz/assets/essays/intelligence-between-things/nested-events.mp4)
 
 Follow the 12-second loop: first the giving event, then Carol’s memory of it, then Dave’s belief about that memory. Each layer retains its own participants and scope.
 
 This is where hypergraphs became useful to us. A hyperedge can relate several members at once. A role-labelled representation can distinguish what each member contributes. If the representation also allows an event or relation to have an identity that another relation can reference, you can express the nesting above. Ordinary hypergraph notation alone does not automatically supply all those semantics; the representation has to support them. The appeal is that you no longer need to give each concept one correct place. It can participate in several structures, and the same event can be referred to from several perspectives.
 
-![Seven vertices belong to four overlapping hyperedges, shown as coloured regions.](https://prigoistic.me/assets/essays/intelligence-between-things/external-hypergraph.svg)
+![Seven vertices belong to four overlapping hyperedges, shown as coloured regions.](https://prigoistic.xyz/assets/essays/intelligence-between-things/external-hypergraph.svg)
 
 ### Read the relationship as a group
 
@@ -231,9 +231,9 @@ With the barking example, an event in which an unfamiliar person entered might b
 
 Now the CPU has a different workload: selective lookups, traversal, set operations, branching and rule matching over a relatively small active structure. CPUs can be well suited to irregular control flow. GPUs are particularly effective when a task offers large amounts of parallel numerical work, and graph workloads can also benefit from GPU implementations. Hardware performance depends on the actual workload, data layout and memory access. So I am not proposing a contest in which one processor is universally smarter. I am asking whether changing the representation can change how much work inference needs, and whether that work can be organised effectively on a CPU. If a system repeatedly needs to evaluate a large numerical network, dense accelerators are an obvious fit. If it can answer a class of queries by accessing a small relevant structure, a different balance may become practical. Both the useful query class and the cost of learning that structure belong in the comparison.
 
-[A persistent network retrieves relevant evidence into a small active workspace; only checked updates return to storage.](https://prigoistic.me/assets/essays/intelligence-between-things/memory-flow.mp4?v=1)
+[A persistent network retrieves relevant evidence into a small active workspace; only checked updates return to storage.](https://prigoistic.xyz/assets/essays/intelligence-between-things/memory-flow.mp4?v=1)
 
-[Portrait version: relevant evidence moves into a temporary workspace, while the larger stored network remains quiet.](https://prigoistic.me/assets/essays/intelligence-between-things/memory-flow-mobile.mp4?v=1)
+[Portrait version: relevant evidence moves into a temporary workspace, while the larger stored network remains quiet.](https://prigoistic.xyz/assets/essays/intelligence-between-things/memory-flow-mobile.mp4?v=1)
 
  Read the example
 
@@ -269,7 +269,7 @@ That creates another obligation. The language layer has to stay faithful to the 
 
 The main hypothesis is still about scale. Can the system keep learning while the work needed for a particular class of thoughts remains tied mostly to relevant information? Can abstractions help it skip work? Can repeated successful reasoning become reusable structure? Imagine a question initially requiring a chain of twenty steps. After encountering similar cases, perhaps the system can learn a shorter route. You do something like this when a familiar problem begins to feel immediate. An explicit system could attempt a related kind of compilation: record a useful derived relation or rule, along with the conditions under which it remains valid.
 
-![A cue reaches an answer through several reasoning steps; a learned conditional shortcut offers a shorter route.](https://prigoistic.me/assets/essays/intelligence-between-things/compilation.svg)
+![A cue reaches an answer through several reasoning steps; a learned conditional shortcut offers a shorter route.](https://prigoistic.xyz/assets/essays/intelligence-between-things/compilation.svg)
 
 A learned shortcut could reduce repeated work. Its supporting conditions and dependencies must remain available for revision.
 
@@ -289,7 +289,7 @@ Alongside explicit relational memory, we have been exploring associative memory 
 
 A partial cue, a stable state
 
-![A state at x equals 0.38 on a double-well energy landscape. Gradient descent moves it towards the stable minimum at plus one.](https://prigoistic.me/assets/diagrams/intelligence-between-things/1.svg)
+![A state at x equals 0.38 on a double-well energy landscape. Gradient descent moves it towards the stable minimum at plus one.](https://prigoistic.xyz/assets/diagrams/intelligence-between-things/1.svg)
 
 Diagram labels: −1 +1 E(x) = (x² − 1)² Two stable minima; the cue determines the initial state.
 
@@ -301,9 +301,9 @@ A one-dimensional illustration: a state follows downhill dynamics in the fixed p
 
 For a fixed landscape, you can ask whether the intended stable states exist and which cues reach them. The challenge changes when new memories must be added and old ones must be revised. Moving the surface can alter a basin, displace a minimum, or change which initial conditions lead where. That is why a train-once-and-retrieve demonstration only answers part of the memory question. In a persistent setting, learning, retrieval and forgetting continue to interact. A new experience may need to change the organisation without destroying the useful memories already supported by it. In the relational proposal, the difficulty is keeping an expanding structure useful **without a combinatorial explosion**. In the associative proposal, it is keeping the dynamics useful **while their landscape changes.** The representations differ, but both require controlled change over time.
 
-[![Published histograms compare basin sizes in a Hopfield network and an orthogonalized network at two memory loads.](https://prigoistic.me/assets/essays/intelligence-between-things/attractor-recall-basins.png)](https://prigoistic.me/assets/essays/intelligence-between-things/attractor-recall-study.png)
+[![Published histograms compare basin sizes in a Hopfield network and an orthogonalized network at two memory loads.](https://prigoistic.xyz/assets/essays/intelligence-between-things/attractor-recall-basins.png)](https://prigoistic.xyz/assets/essays/intelligence-between-things/attractor-recall-study.png)
 
-These published model results show why basin size matters. Compare the two columns as stored patterns increase from p = 10 to p = 20. Values near zero indicate patterns with little or no surrounding basin; larger Hamming distances mean more differences in a cue can still lead back to the stored pattern. Panel A of [Figure 5, Sampath and Srivastava (2020)](https://doi.org/10.1371/journal.pone.0238054.g005), *PLOS ONE*, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Open the complete figure ↗](https://prigoistic.me/assets/essays/intelligence-between-things/attractor-recall-study.png).
+These published model results show why basin size matters. Compare the two columns as stored patterns increase from p = 10 to p = 20. Values near zero indicate patterns with little or no surrounding basin; larger Hamming distances mean more differences in a cue can still lead back to the stored pattern. Panel A of [Figure 5, Sampath and Srivastava (2020)](https://doi.org/10.1371/journal.pone.0238054.g005), *PLOS ONE*, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Open the complete figure ↗](https://prigoistic.xyz/assets/essays/intelligence-between-things/attractor-recall-study.png).
 
 I do not yet know whether these approaches should meet. An associative mechanism might help select the region of a relational store that becomes active. Explicit relations might help describe dependencies that are otherwise represented in distributed dynamics. Or the two could remain useful for quite different tasks. There is a more speculative direction I keep returning to. Perhaps treating memories only as separate attractor basins will turn out to be too restrictive. Could a persistent field description be useful, with a memory represented as a stable, recoverable configuration within it?
 

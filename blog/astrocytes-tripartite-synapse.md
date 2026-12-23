@@ -4,7 +4,7 @@ How astrocytes regulate the tripartite synapse, and what their role in neuromodu
 
 Author: Priyam Ghosh
 Published: June 3, 2026
-Canonical: https://prigoistic.me/blog/astrocytes-tripartite-synapse.html
+Canonical: https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html
 Keywords: astrocytes, tripartite synapse, norepinephrine, associative memory
 
 I want to start with something uncomfortable. For over a century, every major model of intelligence, from Ramón y Cajal's neuron doctrine in the 1890s to the Transformer architecture powering every LLM you have used, has operated on a single foundational assumption.
@@ -15,7 +15,7 @@ This was never an empirical conclusion. It was a methodological artifact.
 
 Neurons are large, electrically active, and they respond beautifully to the recording and staining techniques neuroscience has historically preferred. Astrocytes are slow. They use calcium instead of electrical potential as their primary signal. They were effectively invisible to electrophysiology for most of the twentieth century. So we built an entire science, and then an entire engineering discipline, around the cells we could measure.
 
-In May 2025, three independent research groups published simultaneously in *Science*.[[1](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-1), [2](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-2), [3](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-3)] Three different species. Three completely different experimental paradigms. One conclusion.
+In May 2025, three independent research groups published simultaneously in *Science*.[[1](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-1), [2](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-2), [3](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-3)] Three different species. Three completely different experimental paradigms. One conclusion.
 
 Norepinephrine does not reconfigure brain circuits by acting on neurons. It acts on astrocytes. And astrocytes are the ones that do the reconfiguring.
 
@@ -35,7 +35,7 @@ What that picture has always left out is a cell type that outnumbers neurons in 
 
 The astrocyte.
 
-> "We live in the age of connectomics, where everyone loves to say if you understand the connections between neurons, we can understand how the brain works. That's not true. You can get dramatic changes in firing patterns of neurons with zero changes in neuronal connectivity." — Marc Freeman, Director, Vollum Institute[[10](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-10)]
+> "We live in the age of connectomics, where everyone loves to say if you understand the connections between neurons, we can understand how the brain works. That's not true. You can get dramatic changes in firing patterns of neurons with zero changes in neuronal connectivity." — Marc Freeman, Director, Vollum Institute[[10](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-10)]
 
 Freeman is not making a philosophical provocation. He is describing a specific, reproducible empirical finding with a specific mechanistic explanation. The third terminal of the synapse, the perisynaptic astrocytic process, controls the gain of the entire connection between the other two. It does not leave any trace in the connectome.
 
@@ -55,7 +55,7 @@ The astrocyte process was anatomically described in the 1990s and computationall
 
 This makes it a full input and output device in its own right, sensing the state of the synapse and responding with chemical signals of its own, called gliotransmitters, that feed back to modulate presynaptic release probability.
 
-![Diagram of the tripartite synapse — presynaptic terminal, postsynaptic density, and perisynaptic astrocytic process](https://prigoistic.me/images/astro_fig1.png)
+![Diagram of the tripartite synapse — presynaptic terminal, postsynaptic density, and perisynaptic astrocytic process](https://prigoistic.xyz/images/astro_fig1.png)
 
 The tripartite synapse — the presynaptic terminal, the postsynaptic density, and the perisynaptic astrocytic process that wraps around both and controls the gain of the entire connection.
 
@@ -73,7 +73,7 @@ The perisynaptic astrocytic process is not a bystander.
 
 The locus coeruleus is a cluster of roughly three thousand neurons sitting in the pons of the brainstem. It is the most densely noradrenergic nucleus in the entire brain. Despite its tiny size, it sends norepinephrine to virtually everywhere: the prefrontal cortex, the hippocampus, the amygdala, the thalamus, the spinal cord, the cerebellum.
 
-![Brain anatomy showing the locus coeruleus location and its norepinephrine projection pathways](https://prigoistic.me/images/astro_fig2.png)
+![Brain anatomy showing the locus coeruleus location and its norepinephrine projection pathways](https://prigoistic.xyz/images/astro_fig2.png)
 
 The locus coeruleus in the pons — a cluster of three thousand neurons whose norepinephrine projections reach virtually every region of the brain simultaneously.
 
@@ -83,13 +83,13 @@ When something salient happens, a sudden sound, an unfamiliar environment, a thr
 
 All of that pharmacology was designed under the assumption that norepinephrine talks directly to neurons.
 
-The three Science papers from May 2025 say otherwise, clearly and across three species.[[1](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-1), [2](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-2), [3](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-3)]
+The three Science papers from May 2025 say otherwise, clearly and across three species.[[1](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-1), [2](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-2), [3](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-3)]
 
-In the Papouin Laboratory at WashU Medicine, Thomas Lefton and colleagues performed a surgically clean experiment in mouse hippocampal CA1.[[1](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-1)] First, they selectively removed norepinephrine receptors from neurons only, leaving astrocytic receptors intact. Norepinephrine had zero effect on synaptic strength. Then they repeated the experiment in reverse: removing norepinephrine receptors from astrocytes only, leaving neuronal receptors completely intact.
+In the Papouin Laboratory at WashU Medicine, Thomas Lefton and colleagues performed a surgically clean experiment in mouse hippocampal CA1.[[1](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-1)] First, they selectively removed norepinephrine receptors from neurons only, leaving astrocytic receptors intact. Norepinephrine had zero effect on synaptic strength. Then they repeated the experiment in reverse: removing norepinephrine receptors from astrocytes only, leaving neuronal receptors completely intact.
 
 Every norepinephrine driven synaptic change disappeared entirely.
 
-> "We did not expect all of it to be." — Thomas Papouin, on discovering that 100% of norepinephrine's synapse-level effect routes through astrocytes.[[1](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-1)]
+> "We did not expect all of it to be." — Thomas Papouin, on discovering that 100% of norepinephrine's synapse-level effect routes through astrocytes.[[1](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-1)]
 
 Not most of it. Not the majority. All of it.
 
@@ -99,7 +99,7 @@ Not most of it. Not the majority. All of it.
 
 This is the mechanism. Walk through each link carefully because this chain is the most important single finding for understanding how brain state is controlled, and therefore for understanding what AI architectures are not doing.
 
-![Step by step diagram of the norepinephrine to adenosine signaling cascade through the astrocyte](https://prigoistic.me/images/astro_fig3.png)
+![Step by step diagram of the norepinephrine to adenosine signaling cascade through the astrocyte](https://prigoistic.xyz/images/astro_fig3.png)
 
 The full cascade — norepinephrine activates astrocytic alpha-1A receptors, triggering a calcium wave, ATP release, enzymatic conversion to adenosine, and ultimately presynaptic gain suppression.
 
@@ -133,7 +133,7 @@ This is purely presynaptic gain suppression through an astrocytic relay.
 
 If you pharmacologically block CD39 or CD73 to prevent adenosine synthesis, the cascade stops dead. If you block A1 receptors, the behavioral consequences vanish. If you delete astrocytic alpha-1A receptors, norepinephrine becomes biologically inert even with all neuronal receptors fully intact.
 
-You can trace every single link in this chain experimentally.[[1](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-1)]
+You can trace every single link in this chain experimentally.[[1](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-1)]
 
 **Key finding** This is not a side channel. This is the primary pathway. Every norepinephrine-driven change in synaptic strength routes exclusively through the astrocyte.
 
@@ -143,13 +143,13 @@ You can trace every single link in this chain experimentally.[[1](https://prigoi
 
 The zebrafish data from the Ahrens Laboratory at Janelia Research Campus made the behavioral stakes completely explicit.
 
-Chen and colleagues studied futility-induced passivity, the zebrafish analog of learned helplessness.[[2](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-2)] An animal swims against a current it cannot overcome. At some point it stops trying. It enters a passive state.
+Chen and colleagues studied futility-induced passivity, the zebrafish analog of learned helplessness.[[2](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-2)] An animal swims against a current it cannot overcome. At some point it stops trying. It enters a passive state.
 
 The transition from active coping to passive resignation is entirely astrocyte-gated.
 
 Block astrocytic calcium signaling. The animal cannot stop trying. It keeps swimming against a futile current indefinitely because it has no mechanism to register that resistance has become pointless. The behavior is not suppressed. The state switch fails to execute.
 
-The Freeman Laboratory's Drosophila data added a conceptually different layer.[[3](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-3)] In fruit flies, the norepinephrine analog octopamine does not add new receptor pathways to astrocytes. It functionally unlocks receptor pathways that already exist but are silent. The astrocyte switches from deaf to fully receptive to all incoming neurotransmitters.
+The Freeman Laboratory's Drosophila data added a conceptually different layer.[[3](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-3)] In fruit flies, the norepinephrine analog octopamine does not add new receptor pathways to astrocytes. It functionally unlocks receptor pathways that already exist but are silent. The astrocyte switches from deaf to fully receptive to all incoming neurotransmitters.
 
 This is a state gated input filter at the glial level.
 
@@ -185,7 +185,7 @@ Pharmacologically blocking astrocytic metabolism in the TRN-VB complex with fluo
 
 The basolateral amygdala and central amygdala ask a different question. Not which signals to amplify, but which emotional state to sustain.
 
-Using high resolution calcium imaging in freely moving mice, researchers found that BLA astrocytic calcium elevations track apprehensive behavior with 82% predictive accuracy.[[8](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-8)] A decoder trained on BLA neuronal calcium activity under the same conditions performs little better than random chance on the same behavioral prediction task.
+Using high resolution calcium imaging in freely moving mice, researchers found that BLA astrocytic calcium elevations track apprehensive behavior with 82% predictive accuracy.[[8](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-8)] A decoder trained on BLA neuronal calcium activity under the same conditions performs little better than random chance on the same behavioral prediction task.
 
 The persistent representation of anxiety is encoded in the astrocytic network, not in the local neuronal population.
 
@@ -203,7 +203,7 @@ Suppress the excitatory drive. Amplify the inhibitory drive. The CeM output neur
 
 Now I want to make a connection that most people in AI and computational neuroscience have not fully formalized yet. And it is the connection that matters most for understanding what divergent thinking actually is at a mechanistic level.
 
-Ambrogioni (Entropy 2024) established a formal equivalence between diffusion-based generative models and Modern Hopfield Networks.[[6](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-6)] When a diffusion model is trained on a finite set of discrete patterns, its learned score function is asymptotically identical to the energy gradient of an MHN:
+Ambrogioni (Entropy 2024) established a formal equivalence between diffusion-based generative models and Modern Hopfield Networks.[[6](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-6)] When a diffusion model is trained on a finite set of discrete patterns, its learned score function is asymptotically identical to the energy gradient of an MHN:
 
 $$
 s_\theta(a,\,t) = \nabla_a \log p_t(a) \approx -\frac{\partial F}{\partial a} = \beta \sum_\mu \operatorname{softmax}\!\bigl(\beta\,\xi_\mu^\top a\bigr) \cdot (\xi_\mu - a)
@@ -233,19 +233,19 @@ Emotionally arousing environments produce richer associative connections. This i
 
 The reverse is equally important. Under low locus coeruleus tone, at rest, and especially during NREM sleep when the locus coeruleus goes nearly completely silent, β(t) approaches zero. Attractors sharpen. Specific episodic memories become highly accessible. Pattern representations narrow and consolidate.
 
-> The locus coeruleus going silent during NREM sleep is not a side effect of sleep. It is the mechanism of memory consolidation.[[7](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-7)]
+> The locus coeruleus going silent during NREM sleep is not a side effect of sleep. It is the mechanism of memory consolidation.[[7](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-7)]
 
 $$
 \beta(t) = f\!\left(\text{LC-NE tone}\right) = f\!\left(\alpha_{1A}\text{-AR activation}\right) = f\!\left(\text{astrocytic Ca}^{2+}\text{ level}\right)
 $$
 
-Kozachkov, Slotine and Krotov formalized the hardware implementation of this in PNAS 2025.[[4](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-4)] Neuron astrocyte networks implement Dense Associative Memory with supralinear memory scaling. The astrocytic calcium flux coefficients are the actual storage parameters of the energy function. The formal chain is now complete.
+Kozachkov, Slotine and Krotov formalized the hardware implementation of this in PNAS 2025.[[4](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-4)] Neuron astrocyte networks implement Dense Associative Memory with supralinear memory scaling. The astrocytic calcium flux coefficients are the actual storage parameters of the energy function. The formal chain is now complete.
 
 **Diffusion Models ≡ Modern Hopfield Networks (Ambrogioni 2024) ≡ Dense Associative Memory ≡ Neuron-Astrocyte Associative Memory (Kozachkov PNAS 2025).**
 
 With biological hardware. With the locus coeruleus controlling the noise schedule dynamically in response to the environment.
 
-The same calcium purinergic relay, identified by Lefton et al. 2025,[[1](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-1)] is simultaneously a Dense Associative Memory retrieval gate, a precision matrix updater in active inference terms,[[9](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-9)] and a diffusion noise schedule controller. These are not separate functions attributed to separate mechanisms. They are three mathematical descriptions of one biological event.
+The same calcium purinergic relay, identified by Lefton et al. 2025,[[1](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-1)] is simultaneously a Dense Associative Memory retrieval gate, a precision matrix updater in active inference terms,[[9](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-9)] and a diffusion noise schedule controller. These are not separate functions attributed to separate mechanisms. They are three mathematical descriptions of one biological event.
 
 **DAHN** Diffusion-Augmented Hopfield Networks is the engineering instantiation of this insight. Astrocytic process networks as the biological diffusion substrate. β(t) as a learned, context-sensitive parameter driven by a precision-weighted LC signal that responds to environmental novelty — rather than being fixed before training.
 
@@ -263,7 +263,7 @@ The Turing test measured anthropomorphic projection, not computational equivalen
 
 The gap is the entire architecture described in this post.
 
-> "Ninety-nine percent of people doing experiments on circuits don't even think about what the astrocyte might be doing." — Marc Freeman, Vollum Institute[[10](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-10)]
+> "Ninety-nine percent of people doing experiments on circuits don't even think about what the astrocyte might be doing." — Marc Freeman, Vollum Institute[[10](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-10)]
 
 Freeman said this about neuroscientists. It applies equally, perhaps more acutely, to AI researchers.
 
@@ -275,7 +275,7 @@ The three Science papers from May 2025 make this impossible to dismiss as biolog
 
 The tripartite synapse is the computational unit. Not the bipartite one. Any architecture that is serious about modeling the processes we loosely call thinking needs to implement the third terminal: the slow, calcium mediated, gain controlling, state switching layer that sits above the fast neuronal computation and continuously reparameterizes it.
 
-This is not beyond engineering. The NAAM formal model gives you the mathematical structure. Ambrogioni gives you the diffusion equivalence.[[6](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-6)] The precision-weighted active inference framework gives you the update rules for the precision matrices.[[9](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-9)] The PNAS 2025 Kozachkov paper gives you the supralinear memory scaling from astrocyte-neuron contact topology.[[4](https://prigoistic.me/blog/astrocytes-tripartite-synapse.html#ref-4)]
+This is not beyond engineering. The NAAM formal model gives you the mathematical structure. Ambrogioni gives you the diffusion equivalence.[[6](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-6)] The precision-weighted active inference framework gives you the update rules for the precision matrices.[[9](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-9)] The PNAS 2025 Kozachkov paper gives you the supralinear memory scaling from astrocyte-neuron contact topology.[[4](https://prigoistic.xyz/blog/astrocytes-tripartite-synapse.html#ref-4)]
 
 What remains is coupling a fast token level or state level computation to a slow astrocyte level parameterization that responds to context, accumulates evidence over seconds to hours, and controls the effective noise schedule of memory retrieval in a way that is sensitive to environmental uncertainty and novelty.
 
